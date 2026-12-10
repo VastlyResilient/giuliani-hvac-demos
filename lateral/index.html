@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Giuliani Air Conditioning &amp; Heating · Heating &amp; air conditioning in Greenwich, CT</title>
+<meta name="description" content="Family-owned heating and air conditioning in Greenwich, CT. Call or text (203) 820-1776 day or night, or book online.">
+<link rel="icon" href="../img/crest.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/sentient-300.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/bdo-grotesk-var.woff2">
+<style>
+/* Layout, type and motion follow the chosen library reference; content, media and colour roles are Giuliani's. */
+@font-face{font-family:"Sentient";src:url("fonts/sentient-300.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"BDO Grotesk Variable";src:url("fonts/bdo-grotesk-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("fonts/geist-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --ink:#14233f; --black:#0a1220; --paper:#f6f1e8; --stone:#ebe4d6; --muted:#565a61; --mono:#8d887e; --mono-dark:#b4bac6;
+  --red:#e2302a; --steel:#4f7fb5; --steel-l:#8db1dc; --graphite:#3b3f46; --card:#14233f;
+  --rule-light:#e1d9c9; --rule-dark:rgba(222,230,244,.16); --rule-hero:rgba(230,236,246,.3);
+  --serif:"Sentient","Times New Roman",serif; --sans:"BDO Grotesk Variable","Helvetica Neue",Arial,sans-serif; --monof:"Geist Mono",ui-monospace,monospace;
+  --gut:40px; --inset:32px; --side:max(0px,(100vw - 1440px)/2);
+  --ease-tab:cubic-bezier(.12,.23,.17,.99);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--black)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--black);color:#fff;font-family:var(--sans);font-variation-settings:"wght" 400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+button{font:inherit;color:inherit}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.rule{border-left:1px solid var(--rule-dark);padding-left:var(--inset)}
+.light .rule{border-left-color:var(--rule-light)}
+/* ---------- type ---------- */
+.h1{font-family:var(--serif);font-weight:300;font-size:62px;line-height:1.15;letter-spacing:-.05em}
+.h2{font-family:var(--serif);font-weight:300;font-size:52px;line-height:1.25;letter-spacing:-.05em;text-wrap:balance}
+.h3{font-family:var(--serif);font-weight:300;font-size:32px;line-height:1.2;letter-spacing:-.05em}
+.h4{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.3;letter-spacing:-.04em}
+.body{font-size:16px;line-height:1.4;letter-spacing:-.01em}
+.small{font-size:14px;line-height:1.3;letter-spacing:-.01em}
+.mono{font-family:var(--monof);font-size:11px;line-height:1.5;letter-spacing:.05em;text-transform:uppercase}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--mono)}
+.tag i{width:6px;height:6px;background:var(--steel);display:block;flex:none}
+.dark .tag{color:var(--mono-dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:39px;padding:10px 20px 9px;border-radius:45px;font-size:14px;line-height:19.6px;letter-spacing:-.01em;font-variation-settings:"wght" 500;white-space:nowrap;overflow:hidden;position:relative}
+.btn span{display:block;position:relative;transition:transform .45s cubic-bezier(.44,0,.11,1)}
+.btn span::after{content:attr(data-t);position:absolute;left:0;right:0;top:39px;text-align:center}
+.btn:hover span{transform:translateY(-39px)}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.black{background:var(--ink);color:#fff}
+.btn.red{background:var(--red);color:#fff}
+.pair{display:flex;gap:8px;align-items:center}
+.stars{letter-spacing:.12em;font-size:.92em}
+/* ---------- icons: one shared line set (../img/icons.svg); size comes from the text beside it, colour from the text or the steel accent ---------- */
+.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.ic-lg{--ic-w:1.15}
+.btn{gap:7px}
+.btn .ic{width:16px;height:16px;margin-left:-3px}
+/* ---------- header (frosted glass in every state) ---------- */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:50;height:71px;will-change:transform}
+#hdr .bar{height:71px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);background:rgba(10,18,32,.26);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);border-bottom:1px solid rgba(255,255,255,.09);transition:background-color .5s ease,color .5s ease,border-color .5s ease;color:#fff}
+#hdr[data-v=dark] .bar{background:rgba(10,18,32,.66)}
+#hdr[data-v=light] .bar{background:rgba(246,241,232,.74);color:var(--ink);border-bottom-color:rgba(20,35,63,.09)}
+#hdr .logo{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1;letter-spacing:-.03em;font-variation-settings:"wght" 550}
+#hdr .logo img{width:34px;height:34px;border-radius:50%}
+#hdr nav{position:absolute;left:50%;transform:translateX(-50%);display:flex}
+#hdr nav a{padding:12px 16px;border-radius:10px;font-size:14px;line-height:15.4px;letter-spacing:-.01em;font-variation-settings:"wght" 500;transition:opacity .3s}
+#hdr nav a:hover{opacity:.6}
+#hdr .right{display:flex;align-items:center;gap:10px}
+#hdr .burger{display:none;width:32px;height:32px;position:relative;background:none;border:0;cursor:pointer;color:inherit}
+#hdr .burger i{position:absolute;left:6px;right:6px;height:1.5px;background:currentColor;transition:transform .35s,top .35s}
+#hdr .burger i:nth-child(1){top:11px}#hdr .burger i:nth-child(2){top:19px}
+#hdr.open .burger i:nth-child(1){top:15px;transform:rotate(45deg)}#hdr.open .burger i:nth-child(2){top:15px;transform:rotate(-45deg)}
+#hdr.open .call{display:none}
+#menu{position:fixed;inset:0;background:var(--black);z-index:49;padding:96px 16px 0;opacity:0;pointer-events:none;transition:opacity .35s;visibility:hidden}
+#menu.open{opacity:1;pointer-events:auto;visibility:visible}
+#menu a.mi{display:block;border-top:1px solid rgba(255,255,255,.1);padding:14px 0;font-size:20px;font-variation-settings:"wght" 500;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+#menu.open a.mi{opacity:1;transform:none}
+#menu .row{display:flex;gap:8px;align-items:center;margin-top:24px}
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;height:100svh;min-height:660px;max-height:1080px;overflow:hidden}
+.hero .bgwrap{position:absolute;inset:0;overflow:hidden;background:#0a1220}
+.hero .bg{position:absolute;inset:0;opacity:.001;will-change:transform,opacity}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+/* photo grade only (soft, full-frame): darkens the sky side and the bottom edge so type sits on dark picture, no panel */
+.hero .grad{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(8,14,26,.6) 0,rgba(8,14,26,.5) calc(var(--side) + 320px),rgba(8,14,26,.2) calc(var(--side) + 520px),rgba(8,14,26,0) calc(var(--side) + 680px)),
+  linear-gradient(0deg,rgba(8,14,26,.78) 0%,rgba(8,14,26,0) 22%),
+  linear-gradient(180deg,rgba(8,14,26,.5) 0%,rgba(8,14,26,0) 20%)}
+.hero .wrap{position:relative;z-index:2;height:calc(100% - 60px);display:flex;align-items:center}
+.hero .txt{width:100%;border-left:1px solid var(--rule-hero);padding-left:var(--inset);display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.hero .tag{color:rgba(255,255,255,.86)}
+.hero h1{width:680px;max-width:100%}
+.hero h1 span{display:block}
+.hero h1 .dim{color:rgba(255,255,255,.6)}
+.hero .desc{width:398px;max-width:100%}
+.hero .pair{margin-top:6px}
+.grate{font-size:14px;line-height:1.3;letter-spacing:-.01em;font-variation-settings:"wght" 500;display:inline-flex;align-items:center;gap:10px;color:#fff}
+.grate .stars{color:var(--paper)}
+.ticker{position:absolute;left:0;right:0;bottom:40px;height:20px;z-index:2;overflow:hidden;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}
+.ticker ul{display:flex;list-style:none;gap:72px;width:max-content;will-change:transform}
+.ticker li{height:20px;display:flex;align-items:baseline;gap:7px;font-size:15px;line-height:20px;letter-spacing:-.01em;font-variation-settings:"wght" 500;white-space:nowrap}
+.ticker li b{font-family:var(--monof);font-weight:400;font-size:10px;letter-spacing:.05em;opacity:.6}
+/* ---------- intro ---------- */
+.light{background:var(--paper);color:var(--ink)}
+.sec{padding:112px 0}
+.intro .rule{padding-top:32px;display:flex;flex-direction:column;gap:96px}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.head .h2{width:740px;max-width:100%}
+.head .lead{width:480px;max-width:100%;color:var(--muted)}
+.dark .head .lead{color:rgba(255,255,255,.6)}
+.head.center{align-items:center;text-align:center}
+.head.center .h2{width:560px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.metric{height:200px;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--rule-light)}
+.metric:first-child{padding-left:0;border-left:0}
+.metric .num{font-family:var(--serif);font-weight:300;font-size:72px;line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.metric .mono{color:var(--mono)}
+/* ---------- how it works (sticky scroll-spy) ---------- */
+.product{padding:112px 0 134px}
+.product .rule{border-left-color:var(--rule-dark);display:flex;flex-direction:column;gap:96px}
+.feat{display:flex;gap:60px;align-items:flex-start}
+.side{position:sticky;top:100px;width:438px;flex:none;display:flex;flex-direction:column;gap:10px}
+.side a{display:flex;gap:14px;padding:8px 0;cursor:pointer}
+.side .n{color:rgba(255,255,255,.6);opacity:.35;transition:opacity .5s;width:14px;flex:none}
+.side .t{font-size:17px;line-height:1.3;letter-spacing:-.02em;font-variation-settings:"wght" 550;opacity:.35;transition:opacity .5s}
+.side .s{width:300px;color:rgba(255,255,255,.6);font-size:14px;line-height:1.3;letter-spacing:-.01em;height:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:height .35s var(--ease-tab),opacity 0s,transform .35s var(--ease-tab),margin .35s var(--ease-tab)}
+.side a.on .s{transition:height .6s var(--ease-tab),opacity 1s var(--ease-tab) .1s,transform 1s var(--ease-tab) .1s,margin .6s var(--ease-tab)}
+.side a.on .n,.side a.on .t{opacity:.9}
+.side a.on .s{opacity:1;transform:none;margin-top:11px}
+.side .t{display:flex;align-items:center;gap:10px}
+.side .t .ic{width:19px;height:19px}
+.side .s{margin-left:29px}
+.side .prog{display:none}
+.cards{width:830px;flex:none;display:flex;flex-direction:column;gap:120px}
+.card .img{width:100%;height:467px;border-radius:4px;overflow:hidden;background:#111b2e}
+.card .img img{width:100%;height:100%;object-fit:cover}
+.card .cnt{padding:32px 0 24px;display:flex;flex-direction:column;gap:48px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start}
+.card .top .tw{width:642px;max-width:100%;display:flex;flex-direction:column;gap:14px}
+.card .top p{color:rgba(255,255,255,.6)}
+.card .h3 .ic{width:.84em;height:.84em;vertical-align:-.1em;margin-right:.36em;color:var(--steel-l)}
+.card .stepn{color:var(--mono-dark);padding-top:14px;white-space:nowrap}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcard{display:flex;gap:31px;padding:0 20px 10px;border-left:1px solid rgba(255,255,255,.1)}
+.mcard .k{width:28px;flex:none;padding-top:9px;color:var(--steel-l)}
+.mcard .k .ic{display:block;width:28px;height:28px}
+.mcard .v{font-family:var(--serif);font-weight:300;font-size:64px;line-height:1;letter-spacing:-.05em}
+.mcard .l{color:rgba(255,255,255,.6);margin-top:32px}
+.w{display:inline-block}
+.quote{background:var(--stone);color:var(--ink);border-radius:4px;padding:40px;display:flex;justify-content:space-between;height:300px}
+.quote .q{width:490px;max-width:100%;display:flex;flex-direction:column;justify-content:space-between}
+.quote .q>.mono{color:var(--muted)}
+.quote .bq{max-width:430px;font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.2;letter-spacing:-.04em}
+.quote .fuels{display:flex;gap:14px;margin-bottom:14px;color:var(--steel)}
+.quote .fuels .ic{width:22px;height:22px;--ic-w:1.3}
+.quote .who .ic{width:13px;height:13px;margin-right:6px;vertical-align:-.22em}
+.quote .who{border-left:1px solid #cfc6b3;padding-left:18px;font-size:12px;line-height:18px;color:var(--muted)}
+.quote .who .mono{color:var(--muted)}
+.quote .ph{width:220px;height:220px;border-radius:4px;object-fit:cover;object-position:50% 50%;flex:none}
+/* ---------- services (auto-advancing tabs) ---------- */
+.solutions .rule{display:flex;flex-direction:column;gap:96px}
+.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:0 24px;margin:18px 0 36px;align-items:end}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:10px;cursor:pointer;padding:0 0 12px;position:relative;font-size:15px;line-height:21px;letter-spacing:-.01em;font-variation-settings:"wght" 500;color:var(--muted);transition:color .4s;background:none;border:0;text-align:left}
+.tab.on{color:var(--ink)}
+.tab .ic{width:24px;height:24px}
+.tab .bar{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(20,35,63,.12);overflow:hidden}
+.tab .bar i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%}
+.panel{background:var(--stone);border-radius:4px;padding:12px;height:486px;display:flex;gap:12px}
+.panel .pl{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:24px;min-width:0}
+.panel .pl .tx{display:flex;flex-direction:column;gap:16px}
+.panel .pl .pic{width:34px;height:34px;color:var(--steel);margin-bottom:4px}
+.panel .pl p{width:445px;max-width:80%;text-wrap:balance;color:var(--muted)}
+.panel .more{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:19.6px;letter-spacing:-.01em;font-variation-settings:"wght" 500;color:var(--ink);border-bottom:1px solid rgba(20,35,63,.25);padding-bottom:3px}
+.panel .pr{width:632px;flex:none;border-radius:4px;overflow:hidden;position:relative;background:#0d1627;color:#fff}
+.panel .pr img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.panel .pr .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,14,26,.82) 0%,rgba(8,14,26,.3) 38%,rgba(8,14,26,0) 62%)}
+.panel .pr .st{position:absolute;left:36px;right:36px;bottom:31px;z-index:2}
+.panel .pr .st .v{font-family:var(--serif);font-weight:300;font-size:32px;line-height:1.15;letter-spacing:-.05em}
+.panel .pr .st .mono{margin-top:10px;display:block;color:rgba(255,255,255,.72)}
+/* ---------- reviews (expanding cards) ---------- */
+.cust .rule{display:flex;flex-direction:column;gap:96px}
+@media (min-width:810px){.sec.cust{padding-top:116px}}
+.gbar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+.gbar .gl{display:flex;align-items:center;gap:18px;font-size:17px;line-height:1.3;letter-spacing:-.02em;font-variation-settings:"wght" 550}
+.gbar .gl span.c{font-variation-settings:"wght" 400;color:rgba(255,255,255,.6);font-size:16px}
+.gbar .mono{color:var(--mono-dark)}
+.revs{display:flex;flex-direction:column;gap:0}
+.tcards{display:flex;gap:10px;height:540px}
+.tc{position:relative;flex:1 1 0;min-width:0;border-radius:2px;overflow:hidden;cursor:pointer;transition:flex-grow .7s cubic-bezier(.44,0,.11,1);background:#111b2e}
+.tc.on{flex-grow:2}
+.tc img.ph{position:absolute;inset:-12% -6%;width:112%;height:124%;object-fit:cover}
+.tc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,26,.62) 0%,rgba(8,14,26,.72) 100%)}
+.tc .lg{position:absolute;left:36px;top:38px;color:rgba(255,255,255,.8);white-space:nowrap}
+.tc .lg .ic{width:14px;height:14px;margin-right:8px;vertical-align:-.26em}
+.tc .qw{position:absolute;left:36px;top:112px;bottom:36px}
+.tc .qi{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.tc .qt{width:min(540px,calc((100vw - 2*var(--gut) - var(--inset) - 10px)*.667 - 72px));font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.2;letter-spacing:-.04em;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.tc .au{border-left:1px solid rgba(255,255,255,.4);padding-left:18px;font-size:12px;line-height:18px;opacity:0;transition:opacity .5s;white-space:nowrap}
+.tc .au .mono{color:rgba(255,255,255,.7)}
+.tc .plus{position:absolute;left:36px;bottom:36px;width:36px;height:36px;border-radius:2px;background:rgba(59,63,70,.45);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:grid;place-items:center;transition:opacity .3s}
+.tc .plus svg{width:24px;height:24px;fill:#e9e9e8}
+.tc.on .qt{opacity:1;transform:none;transition-delay:.25s}
+.tc.on .au{opacity:1;transition-delay:.25s}
+.tc.on .plus{opacity:0}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:86px}
+.fd{padding:4px 24px 4px;border-left:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:22px}
+.fd:first-child{padding-left:0;border-left:0}
+.fd .mono{color:var(--mono-dark)}
+.fd blockquote{font-family:var(--serif);font-weight:300;font-size:19px;line-height:1.25;letter-spacing:-.04em;color:rgba(255,255,255,.92)}
+.fd .nm{font-size:14px;line-height:1.3;color:rgba(255,255,255,.6);margin-top:auto}
+/* ---------- family card ---------- */
+.story{padding:48px 0 112px}
+.jcard{background:var(--card);color:#fff;border-radius:4px;padding:12px;display:flex;gap:12px;min-height:445px}
+.jcard .jl{flex:1;min-width:0;padding:36px 36px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.jcard .jl .tx{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.jcard .jl .tx p{max-width:470px;color:rgba(255,255,255,.66)}
+.jcard dl{display:grid;grid-template-columns:150px 1fr;border-top:1px solid rgba(255,255,255,.12)}
+.jcard dt,.jcard dd{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.jcard dt{color:var(--mono-dark);padding-top:15px;display:flex;align-items:flex-start;gap:9px}
+.jcard dt .ic{width:15px;height:15px;margin-top:.5px;color:var(--steel-l)}
+.jcard dd{font-size:14px;line-height:1.3;letter-spacing:-.01em}
+.jcard .jr{width:520px;flex:none;border-radius:4px;overflow:hidden;position:relative;background:#0d1627}
+.jcard .jr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}
+.jcard .jr figcaption{position:absolute;left:24px;right:24px;bottom:20px;color:rgba(255,255,255,.86);z-index:2}
+.jcard .jr::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,14,26,.7) 0%,rgba(8,14,26,0) 34%)}
+/* ---------- service area ---------- */
+.area .rule{display:flex;flex-direction:column;gap:96px}
+.agrid{display:flex;gap:60px;align-items:flex-start}
+.towns{width:438px;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.towns h3{font-weight:400;color:var(--mono-dark);padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.towns h3 .ic{width:14px;height:14px;margin-right:7px;vertical-align:-.24em;color:var(--steel-l)}
+.towns ul{list-style:none}
+.towns li{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:17px;line-height:1.3;letter-spacing:-.02em;font-variation-settings:"wght" 500;color:rgba(255,255,255,.9)}
+.aimg{width:830px;flex:1 1 830px;min-width:0;height:467px;border-radius:4px;overflow:hidden;background:#111b2e}
+.aimg img{width:100%;height:100%;object-fit:cover}
+/* ---------- faq ---------- */
+.faq .rule{display:grid;grid-template-columns:minmax(0,696px) minmax(0,566px);align-items:start}
+.faq .head .h2{width:520px}
+.qa{border-bottom:1px solid var(--rule-light)}
+.qa:first-child{border-top:1px solid var(--rule-light)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:19px 0;background:none;border:0;cursor:pointer;text-align:left;font-size:15px;line-height:1.3;letter-spacing:-.02em;font-variation-settings:"wght" 500;color:var(--ink)}
+.qa .qq{display:flex;align-items:flex-start;gap:12px}
+.qa .qq .ic{width:18px;height:18px;margin-top:.5px;color:var(--steel)}
+.qa .pm{width:20px;height:20px;flex:none;position:relative}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:3px;right:3px;top:9.25px;height:1.5px;background:var(--ink);transition:transform .5s var(--ease-tab)}
+.qa .pm::after{transform:rotate(90deg)}
+.qa.open .pm::after{transform:rotate(0deg)}
+.qa .aw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease-tab)}
+.qa.open .aw{grid-template-rows:1fr}
+.qa .ai{overflow:hidden;min-height:0}
+.qa .ai p{padding:0 44px 22px 30px;color:var(--muted);opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease-tab),transform .6s var(--ease-tab)}
+.qa.open .ai p{opacity:1;transform:none}
+/* ---------- footer ---------- */
+footer{padding:64px 0 0;position:relative;overflow:hidden}
+footer .fr{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.1);margin:0 calc(-1*var(--gut));padding-left:var(--gut);padding-right:var(--gut)}
+footer .cols{display:grid;grid-template-columns:449px repeat(3,1fr);margin-top:92px;min-height:560px;position:relative;padding-bottom:84px}
+footer .brand{display:flex;flex-direction:column;gap:16px;align-items:flex-start;font-size:14px;line-height:1.35;max-width:300px}
+footer .brand img{width:56px;height:56px;border-radius:50%}
+footer .brand span{color:rgba(255,255,255,.6)}
+footer .cols h6{font-size:12px;line-height:15.6px;color:rgba(255,255,255,.6);font-variation-settings:"wght" 500;font-weight:400;margin-bottom:22px}
+footer .cols .lk a,footer .cols .lk span{display:block;font-size:14px;line-height:15.4px;font-variation-settings:"wght" 450;margin-bottom:16px;position:relative;z-index:2}
+footer .cols .lk span{line-height:1.35;color:rgba(255,255,255,.86)}
+footer .cols .ct>a,footer .cols .ct>span{display:flex;align-items:flex-start;gap:9px}
+footer .cols .ct .ic{width:16px;height:16px;margin-top:-.5px;color:var(--steel-l)}
+footer .cols .ct span span{margin:0;color:inherit}
+footer .word{position:absolute;right:-6px;bottom:-34px;font-family:var(--serif);font-weight:300;font-size:290px;line-height:1;letter-spacing:-.05em;color:#fff;opacity:.16;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 12%,transparent 88%);mask-image:linear-gradient(180deg,#000 12%,transparent 88%);white-space:nowrap}
+footer .credit{position:absolute;left:0;bottom:22px;font-size:12px;line-height:18px;display:flex;gap:18px;flex-wrap:wrap;z-index:2}
+footer .credit span{color:rgba(255,255,255,.6)}
+/* ---------- responsive (reference breakpoints: tablet < 1200, phone < 810) ---------- */
+@media (max-width:1199px){
+  /* the numbered index stays, as a sticky strip above the cards */
+  .feat{display:block}
+  .cards{width:100%}
+  .side{top:0;z-index:5;width:auto;flex-direction:row;align-items:center;gap:20px;margin:0 0 28px calc(-1*var(--inset));padding:14px var(--inset) 15px;background:rgba(10,18,32,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule-dark);transition:top .6s var(--ease-tab)}
+  html.hdr-on .side{top:71px}
+  .side a{padding:0;gap:8px;align-items:baseline;min-width:0}
+  .side .n{width:auto}
+  .side a>span:last-child{display:block;min-width:0}
+  .side .t{font-size:15px;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:max-width .6s var(--ease-tab),opacity .5s}
+  .side a.on .t{max-width:260px;opacity:.9}
+  .side .s{display:none}
+  .side .prog{display:block;position:absolute;left:0;right:0;bottom:-1px;height:1px;background:rgba(255,255,255,.55);transform:scaleX(0);transform-origin:0 50%}
+  .tabs{grid-template-columns:repeat(4,1fr);gap:22px 24px}
+  .panel .pr{width:48%}
+  .agrid{flex-direction:column-reverse;gap:48px}
+  .towns{width:100%}
+  .aimg{width:100%;flex:none}
+  .jcard .jr{width:40%}
+  .faq .rule{grid-template-columns:1fr;gap:64px}
+  footer .cols{grid-template-columns:1fr 1fr 1fr 1fr;min-height:0;padding-bottom:calc(22vw + 70px)}
+  footer .word{font-size:22vw;bottom:-2vw}
+}
+@media (max-width:809px){
+  :root{--gut:16px;--inset:24px}
+  #hdr nav{display:none} #hdr .burger{display:block}
+  #hdr .right{gap:6px}
+  #hdr .logo{font-size:18px;gap:8px}
+  #hdr .logo img{width:30px;height:30px}
+  #hdr .btn{padding-left:14px;padding-right:14px}
+  /* buttons carry an icon now: a little tighter on phones so every Call + Book pair still fits side by side */
+  .btn{padding-left:14px;padding-right:14px;gap:6px}
+  .btn .ic{width:15px;height:15px;margin-left:-1px}
+  .pair{gap:6px}
+  .pair .btn{font-size:13.5px}
+  /* phone hero: the upright picture is fitted to the width and anchored to the bottom so the whole van shows;
+     type sits on the sky above the roof, and the towns run on the dark strip below the picture */
+  .hero{min-height:780px;max-height:none}
+  .hero .bgwrap{background:linear-gradient(90deg,#0d4272,#184778 50%,#29496f)}
+  .hero .bg img{position:absolute;left:0;bottom:50px;width:100%;height:min(calc(100vw*16/9),calc(100% - 50px));object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%);mask-image:linear-gradient(180deg,transparent 0,#000 12%)}
+  .hero .grad{background:
+    linear-gradient(0deg,#0a1220 0,#0a1220 50px,rgba(10,18,32,0) 88px),
+    linear-gradient(180deg,rgba(8,14,26,.86) 0%,rgba(8,14,26,.76) 28%,rgba(8,14,26,.5) 42%,rgba(8,14,26,0) 56%)}
+  .hero .wrap{height:auto;align-items:flex-start;padding-top:98px}
+  .hero .txt{padding-left:24px;gap:18px}
+  .hero h1{width:100%;font-size:48px;line-height:1.1}
+  .hero .desc{width:100%;max-width:300px;line-height:1.3}
+  .hero .grate{order:3}
+  .hero .pair{order:4;margin-top:2px}
+  .ticker{bottom:15px}
+  .rule{padding-left:24px;padding-right:24px}
+  .intro .rule{padding-top:24px;padding-bottom:24px}
+  .h2{font-size:36px;line-height:1.15}
+  .body{line-height:1.3}
+  .head .h2,.head.center .h2,.head .lead,.faq .head .h2{width:100%}
+  .metrics{grid-template-columns:1fr}
+  .metric{padding-left:0;border-left:0}
+  .side{margin-right:calc(-1*var(--inset))}
+  .card .img{height:auto;aspect-ratio:16/9}
+  .card .cnt{gap:56px}
+  .card .top{flex-direction:column-reverse;gap:14px}
+  .card .top .tw{width:100%}
+  .card .stepn{padding-top:0}
+  .h3{font-size:30px}
+  .mrow{grid-template-columns:1fr;gap:48px}
+  .mcard{padding:0 20px 10px 0;border-left:0;gap:16px}
+  .mcard .k{padding-top:21px}
+  .mcard .v{font-size:56px;line-height:1.3}
+  .mcard .l{margin-top:14px}
+  .quote{flex-direction:column;height:auto;gap:24px;padding:24px}
+  .quote .q{width:100%;gap:24px}
+  .quote .ph{width:100%;height:auto;aspect-ratio:1.5}
+  .tabs{grid-template-columns:1fr 1fr;gap:18px 14px;margin:0 0 28px}
+  .tab{font-size:14px}
+  .h4{font-size:30px;line-height:1.2}
+  .panel{flex-direction:column;height:auto}
+  .panel .pl{padding:20px 14px 12px;gap:26px;justify-content:flex-start}
+  .panel .pl .tx{min-height:222px}
+  .panel .pl p{width:100%;max-width:none}
+  .panel .pr{width:100%;aspect-ratio:1.37}
+  .panel .pr .st{left:22px;right:22px;bottom:20px}
+  .panel .pr .st .v{font-size:26px}
+  .gbar{flex-direction:column;align-items:flex-start;gap:10px}
+  .gbar .gl{flex-wrap:wrap;gap:6px 14px}
+  /* cards stack; the open one is tall, the other folds to its label and plus tile; tap to swap */
+  .tcards{flex-direction:column;height:auto}
+  .tc{flex:none!important;padding:26px 24px 24px;min-height:112px}
+  .tc img.ph{inset:0;width:100%;height:100%}
+  .tc .lg{position:relative;left:auto;top:auto;display:block}
+  .tc .qw{position:relative;left:auto;top:auto;bottom:auto;display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.44,0,.11,1)}
+  .tc.on .qw{grid-template-rows:1fr}
+  .tc .qi{overflow:hidden;min-height:0;height:auto;display:block}
+  .tc .qt{width:auto;font-size:21px;padding-top:34px}
+  .tc .au{margin-top:30px}
+  .tc .plus{left:auto;right:24px;bottom:auto;top:18px}
+  .feed{grid-template-columns:1fr;gap:0;margin-top:56px}
+  .fd{padding:28px 0;border-left:0;border-top:1px solid rgba(255,255,255,.1);gap:16px}
+  .fd:first-child{border-top:0;padding-top:0}
+  .story{padding:24px 0 80px}
+  .jcard{flex-direction:column}
+  .jcard .jl{padding:22px 14px 18px}
+  .jcard dl{grid-template-columns:124px 1fr}
+  .jcard .jr{width:100%;aspect-ratio:1.05}
+  .aimg{height:auto;aspect-ratio:16/9}
+  .towns{gap:16px}
+  .towns li{font-size:16px}
+  footer .fr{flex-direction:column;align-items:flex-start}
+  footer .cols{grid-template-columns:1fr 1fr;gap:40px 20px;margin-top:56px;min-height:0;padding-bottom:200px}
+  footer .brand{grid-column:1/-1}
+  footer .word{font-size:31vw;right:-2vw;bottom:44px}
+  footer .credit{flex-direction:column;gap:2px;bottom:18px}
+}
+@media (max-width:372px){ #hdr .call .num{display:none} }
+</style>
+</head>
+<body>
+<header id="hdr" data-v="top">
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="Giuliani Air Conditioning &amp; Heating, home"><img src="../img/crest.png" width="34" height="34" alt=""><span>Giuliani</span></a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#story">Our story</a><a href="#area">Service area</a></nav>
+    <div class="right"><a class="btn red call" href="tel:+12038201776" data-cta="call"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg><span data-t="Call (203) 820-1776">Call<i class="num" style="font-style:normal"> (203) 820-1776</i></span></a><button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+  </div>
+</header>
+<div id="menu" aria-hidden="true"><a class="mi" href="#services">Services</a><a class="mi" href="#how">How it works</a><a class="mi" href="#reviews">Reviews</a><a class="mi" href="#story">Our story</a><a class="mi" href="#area">Service area</a><a class="mi" href="#faq" style="border-bottom:1px solid rgba(255,255,255,.1)">FAQ</a><div class="row pair"><a class="btn red" href="tel:+12038201776" data-cta="call"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg><span data-t="Call (203) 820-1776">Call (203) 820-1776</span></a><a class="btn white" href="book/" data-cta="book"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg><span data-t="Book online">Book online</span></a></div></div>
+
+<!-- HERO -->
+<header class="hero dark" id="top" data-hv="dark">
+  <div class="bgwrap"><div class="bg" id="heroBg"><picture><source media="(max-width:809px)" srcset="../img/cine/hero-tall.jpg"><img src="../img/cine/hero-wide.jpg" alt="A Giuliani Air Conditioning &amp; Heating van outside a white colonial home" fetchpriority="high"></picture><div class="grad"></div></div></div>
+  <div class="wrap">
+    <div class="txt">
+      <span class="tag mono ap" data-d="0"><i></i>Heating &amp; air conditioning · Greenwich, CT</span>
+      <h1 class="h1 ap" data-d="0.1"><span>A warm house,</span><span class="dim">all winter.</span></h1>
+      <p class="body desc ap" data-d="0.2" data-o="0.9">Family-owned in Greenwich. Call or text day or night and a real person answers.</p>
+      <div class="pair ap" data-d="0.3"><a class="btn red" href="tel:+12038201776" data-cta="call"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg><span data-t="Call (203) 820-1776">Call (203) 820-1776</span></a><a class="btn white" href="book/" data-cta="book"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg><span data-t="Book online">Book online</span></a></div>
+      <a class="grate ap" data-d="0.4" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><span>5.0 from 109 Google reviews</span></a>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><ul id="tick"></ul></div>
+</header>
+
+<main>
+<!-- INTRO -->
+<section class="light intro sec" id="family" data-hv="light">
+  <div class="wrap"><div class="rule">
+    <div class="head rv">
+      <span class="tag mono"><i></i>Family-owned in Greenwich</span>
+      <h2 class="h2">Heating and cooling, looked after by one Greenwich family.</h2>
+      <p class="body lead">Natural gas, propane and electric systems, repaired, tuned up or replaced. Estimates are free.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric rise" data-sd="0"><span class="num counter" data-end="5" data-dec="1">5.0</span><span class="mono">Google rating · checked Dec 8, 2026</span></div>
+      <div class="metric rise" data-sd="0.1"><span class="num counter" data-end="109">109</span><span class="mono">Google reviews</span></div>
+      <div class="metric rise" data-sd="0.2"><span class="num counter" data-end="14">14</span><span class="mono">Towns served in CT and NY</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- HOW IT WORKS (signature: sticky numbered scroll-spy) -->
+<section class="dark product" id="how" data-hv="dark">
+  <div class="wrap"><div class="rule">
+    <div class="head center rv">
+      <span class="tag mono"><i></i>How it works</span>
+      <h2 class="h2">What happens after you call.</h2>
+      <p class="body lead">Three steps, from the first text to a tested, tidy job.</p>
+    </div>
+    <div class="feat">
+      <div class="side" id="side">
+        <a class="on"><span class="n mono">01</span><span><div class="t"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Call, text or book</div><div class="s">A few quick questions,<br>then a visit at a time that suits you</div></span></a>
+        <a><span class="n mono">02</span><span><div class="t"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#van"/></svg>A visit, on time</div><div class="s">A repair or tune-up is often<br>finished on the first visit</div></span></a>
+        <a><span class="n mono">03</span><span><div class="t"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#check"/></svg>Tested, tidy, old gear gone</div><div class="s">Everything is tested<br>before we leave</div></span></a>
+        <i class="prog" id="spyProg"></i>
+      </div>
+      <div class="cards" id="cards">
+        <article class="card">
+          <div class="img"><img src="../img/cine/radiator.jpg" alt="" loading="lazy"></div>
+          <div class="cnt">
+            <div class="top"><div class="tw"><h3 class="h3"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Call, text or book</h3><p class="body">Tell us what's going on. A few quick questions, then a visit at a time that suits you.</p></div><span class="mono stepn">01 / 03</span></div>
+            <div class="mrow">
+              <div class="mcard pop"><span class="k"><svg class="ic ic-lg w" aria-hidden="true" focusable="false"><use href="../img/icons.svg#clock"/></svg></span><div><div class="v words">24/7</div><div class="l mono words">Call or text, day or night</div></div></div>
+              <div class="mcard pop"><span class="k"><svg class="ic ic-lg w" aria-hidden="true" focusable="false"><use href="../img/icons.svg#estimate"/></svg></span><div><div class="v words">Free</div><div class="l mono words">Estimates</div></div></div>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="../img/cine/hero-gold.jpg" alt="" loading="lazy"></div>
+          <div class="cnt">
+            <div class="top"><div class="tw"><h3 class="h3"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#van"/></svg>A visit, on time</h3><p class="body">A repair or tune-up is often finished on the first visit. A new system gets a detailed written quote.</p></div><span class="mono stepn">02 / 03</span></div>
+            <div class="quote">
+              <div class="q"><span class="mono">Good to know</span><div><div class="fuels"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#heating"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#propane"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#electric"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#estimate"/></svg></div><p class="bq">Natural gas, propane and electric systems. No oil. Bigger jobs get a written proposal after an inspection.</p></div><div class="who">Giuliani Air Conditioning &amp; Heating<br><span class="mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg>Greenwich, CT</span></div></div>
+              <img class="ph" src="../img/van-front.webp" alt="The Giuliani service van" loading="lazy">
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="img"><img src="../img/cine/boiler.jpg" alt="" loading="lazy"></div>
+          <div class="cnt">
+            <div class="top"><div class="tw"><h3 class="h3"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#check"/></svg>Tested, tidy, old gear gone</h3><p class="body">Everything is tested before we leave, the work area is cleaned, and any equipment we replaced goes with us.</p></div><span class="mono stepn">03 / 03</span></div>
+            <div class="mrow">
+              <div class="mcard pop"><span class="k"><svg class="ic ic-lg w" aria-hidden="true" focusable="false"><use href="../img/icons.svg#licensed"/></svg></span><div><div class="v words">Licensed</div><div class="l mono words">CT License WC-36932-H23</div></div></div>
+              <div class="mcard pop"><span class="k"><svg class="ic ic-lg w" aria-hidden="true" focusable="false"><use href="../img/icons.svg#insured"/></svg></span><div><div class="v words">Insured</div><div class="l mono words">Family-owned in Greenwich</div></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- SERVICES (signature: 5 s auto-advancing tabs with progress line) -->
+<section class="light solutions sec" id="services" data-hv="light">
+  <div class="wrap"><div class="rule">
+    <div class="head rv">
+      <span class="tag mono"><i></i>Services</span>
+      <h2 class="h2">Seven services, one family team.</h2>
+      <p class="body lead">Boilers, furnaces, heat pumps, mini-splits and water heaters, looked after by one family team you can text at any hour.</p>
+      <div class="pair"><a class="btn red" href="tel:+12038201776" data-cta="call"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg><span data-t="Call (203) 820-1776">Call (203) 820-1776</span></a><a class="btn black" href="book/" data-cta="book"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg><span data-t="Book online">Book online</span></a></div>
+    </div>
+    <div class="soltabs" id="soltabs">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Services"></div>
+      <div class="panel" id="panel" role="tabpanel"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- REVIEWS (hover / tap expanding cards) -->
+<section class="dark cust sec" id="reviews" data-hv="dark">
+  <div class="wrap"><div class="rule">
+    <div class="head center rv">
+      <span class="tag mono"><i></i>Reviews</span>
+      <h2 class="h2">In their own words.</h2>
+      <p class="body lead">Every quote here is copied word for word from a Google review.</p>
+      <a class="btn white" href="https://g.co/kgs/QT7fgsp" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#star"/></svg><span data-t="Read them on Google">Read them on Google</span></a>
+    </div>
+    <div class="revs">
+      <div class="gbar rv"><div class="gl"><span>Google</span><span class="stars" aria-hidden="true">★★★★★</span><span class="c">5.0 from 109 reviews</span></div><span class="mono">Checked Dec 8, 2026</span></div>
+      <div class="tcards" id="tcards">
+        <div class="tc on"><img class="ph" src="../img/cine/window.jpg" alt="" loading="lazy"><div class="ov"></div><span class="lg mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#cooling"/></svg>Google review · Air conditioning</span><div class="qw"><div class="qi"><p class="qt">“My air conditioner stopped running the night before national holiday that was also the hottest day in years (of course)! I texted that night, heard back right away (amazing!) and Jack came first thing in the morning on the holiday(!) and not only fixed the issue so I have working a/c again, but also washed my 2 external units! Truly incredible service - highly recommend!!!”</p><div class="au">Laura Y.<br><span class="mono">Jul 3, 2026</span></div></div></div><div class="plus"><svg viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></div></div>
+        <div class="tc"><img class="ph" src="../img/cine/minisplit.jpg" alt="" loading="lazy"><div class="ov"></div><span class="lg mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#furnace"/></svg>Google review · Furnace and AC</span><div class="qw"><div class="qi"><p class="qt">“Great experience. Had to replace both furnace and AC units. Sent out a tecnician over very quickly to look at system and provide estimate. Quote was best of 3 that I received. Service was done on the date promised and was done quickly and neatly. Would highly recommend Jack and his team.”</p><div class="au">Tim W.<br><span class="mono">Nov 10, 2026</span></div></div></div><div class="plus"><svg viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></div></div>
+      </div>
+      <div class="feed">
+        <figure class="fd rise" data-sd="0"><span class="mono">Dec 9, 2025 · Google</span><blockquote>“Outstanding service. Heat went out early evening. Texted them and received response in 5 minutes! Set up service visit for next a.m. They arrived on time, diagnosed the (somewhat complicated) problem and efficiently solved it. We can unreservedly recommend Giuliani.”</blockquote><figcaption class="nm">Robert N.</figcaption></figure>
+        <figure class="fd rise" data-sd="0.1"><span class="mono">Dec 22, 2025 · Google</span><blockquote>“Great crew! Within an hour of calling I was back heating again. Very thorough and knowledgeable!”</blockquote><figcaption class="nm">Allen H.</figcaption></figure>
+        <figure class="fd rise" data-sd="0.2"><span class="mono">Jul 4, 2026 · Google</span><blockquote>“On the hottest day of the year, my ac malfunctioned. Giuliani was extremely responsive and Vinny had the system running again within a couple of hours. Would highly recommend.”</blockquote><figcaption class="nm">D L.</figcaption></figure>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- JACK / FAMILY -->
+<section class="light story" id="story" data-hv="light">
+  <div class="wrap"><div class="rule">
+    <div class="jcard rv">
+      <div class="jl">
+        <div class="tx">
+          <span class="tag mono" style="color:var(--mono-dark)"><i></i>Our story</span>
+          <h3 class="h3">A family name on the van.</h3>
+          <p class="body">Jack Giuliani is a Greenwich resident and a second-generation contractor, from a family of local contractors.</p>
+        </div>
+        <dl>
+          <dt class="mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#family"/></svg>Who answers</dt><dd>Jack and his family, by call or text, at any hour</dd>
+          <dt class="mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#heating"/></svg>Which systems</dt><dd>Natural gas, propane and electric</dd>
+          <dt class="mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#licensed"/></svg>Paperwork</dt><dd>Licensed (WC-36932-H23) and insured</dd>
+        </dl>
+      </div>
+      <figure class="jr"><img src="../img/jack-split.webp" alt="Jack Giuliani on a step ladder, servicing a wall-mounted ductless unit" loading="lazy"><figcaption class="mono">Jack Giuliani, servicing a ductless unit</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="dark area sec" id="area" data-hv="dark">
+  <div class="wrap"><div class="rule">
+    <div class="head rv">
+      <span class="tag mono"><i></i>Service area</span>
+      <h2 class="h2">Fourteen towns either side of the state line.</h2>
+      <p class="body lead">Lower Fairfield County, CT and lower Westchester County, NY. Not on the list? Call or text and ask.</p>
+      <div class="pair"><a class="btn red" href="tel:+12038201776" data-cta="call"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg><span data-t="Call (203) 820-1776">Call (203) 820-1776</span></a><a class="btn white" href="book/" data-cta="book"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg><span data-t="Book online">Book online</span></a></div>
+    </div>
+    <div class="agrid">
+      <div class="towns">
+        <div class="pop"><h3 class="mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg>Connecticut</h3><ul><li><span class="w">Greenwich</span></li><li><span class="w">Old Greenwich</span></li><li><span class="w">Cos Cob</span></li><li><span class="w">Stamford</span></li><li><span class="w">North Stamford</span></li><li><span class="w">Darien</span></li><li><span class="w">Norwalk</span></li></ul></div>
+        <div class="pop"><h3 class="mono"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg>New York</h3><ul><li><span class="w">Rye</span></li><li><span class="w">Rye Brook</span></li><li><span class="w">Port Chester</span></li><li><span class="w">Purchase</span></li><li><span class="w">Armonk</span></li><li><span class="w">Mamaroneck</span></li><li><span class="w">Scarsdale</span></li></ul></div>
+      </div>
+      <div class="aimg rv"><img src="../img/cine/aerial.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="light faq sec" id="faq" data-hv="light">
+  <div class="wrap"><div class="rule">
+    <div class="head rv">
+      <span class="tag mono"><i></i>FAQ</span>
+      <h2 class="h2">Good to know before you call.</h2>
+    </div>
+    <div class="qlist rv">
+      <div class="qa open"><button aria-expanded="true"><span class="qq"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg>Which towns do you cover?</span><span class="pm"></span></button><div class="aw"><div class="ai"><p class="small">Seven in Connecticut (Greenwich, Old Greenwich, Cos Cob, Stamford, North Stamford, Darien, Norwalk) and seven in New York (Rye, Rye Brook, Port Chester, Purchase, Armonk, Mamaroneck, Scarsdale). Not on the list? Call or text and ask.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false"><span class="qq"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Can I text instead of calling?</span><span class="pm"></span></button><div class="aw"><div class="ai"><p class="small">Yes. The same number, (203) 820-1776, takes calls and texts at any hour, and a text with a photo of the unit often helps.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false"><span class="qq"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#estimate"/></svg>Is the estimate free?</span><span class="pm"></span></button><div class="aw"><div class="ai"><p class="small">Yes. Bigger jobs get a written proposal after the system is inspected, so you see the figure before any work starts.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false"><span class="qq"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#heating"/></svg>Do you work on oil heat?</span><span class="pm"></span></button><div class="aw"><div class="ai"><p class="small">No. Our team works on natural gas, propane and electric systems, not oil.</p></div></div></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="dark" data-hv="dark">
+  <div class="wrap">
+    <div class="fr"><h3 class="h3">No heat? Text Jack.</h3><div class="pair"><a class="btn red" href="tel:+12038201776" data-cta="call"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg><span data-t="Call (203) 820-1776">Call (203) 820-1776</span></a><a class="btn white" href="book/" data-cta="book"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg><span data-t="Book online">Book online</span></a></div></div>
+    <div class="cols">
+      <div class="brand"><img src="../img/logo-wide.png" style="width:190px;height:auto;border-radius:0" width="413" height="113" alt="Giuliani Air Conditioning &amp; Heating"><span>Family-owned heating and air conditioning in Greenwich, CT.</span></div>
+      <div class="lk"><h6>Services</h6><a href="#">Heating</a><a href="#">Furnace repair</a><a href="#">Furnace replacement</a><a href="#">Boiler repair</a><a href="#">Boiler replacement</a><a href="#">Air conditioning</a><a href="#">Indoor air quality</a></div>
+      <div class="lk"><h6>Company</h6><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#story">Our story</a><a href="#area">Service area</a><a href="#faq">FAQ</a></div>
+      <div class="lk ct"><h6>Contact</h6><a href="sms:+12038201776"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Text (203) 820-1776</a><a href="mailto:office@giulianihvac.com"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#mail"/></svg>office@giulianihvac.com</a><span><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg><span>19 Edgewood Dr<br>Greenwich, CT 06831</span></span><span><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#clock"/></svg>Call or text, 24/7</span></div>
+      <div class="word" aria-hidden="true">Giuliani</div>
+      <div class="credit">CT License WC-36932-H23 · Licensed and insured<span>© 2026 Giuliani Air Conditioning &amp; Heating, Inc.</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/lenis.min.js"></script>
+<script>
+/* ---------- spring -> CSS linear() easing (approximates the reference's Framer springs) ---------- */
+function springEase(o){
+  let k,c,m=o.mass||1;
+  if(o.duration){ const z=1-(o.bounce||0); const w=(z<1?6.9/(z*o.duration):9.2/o.duration); k=w*w*m; c=2*z*w*m; }
+  else { k=o.stiffness; c=o.damping; }
+  let x=0,v=0,t=0,dt=1/240,pts=[0],T=0;
+  for(let i=0;i<240*6;i++){ const a=(-k*(x-1)-c*v)/m; v+=a*dt; x+=v*dt; t+=dt; if(i%4===3)pts.push(+x.toFixed(4)); if(Math.abs(x-1)<0.0015&&Math.abs(v)<0.01){T=t;break;} }
+  if(!T)T=t; pts.push(1);
+  return {easing:'linear('+pts.join(',')+')',duration:T*1000};
+}
+const SP_HERO=springEase({stiffness:125,damping:30});
+const SP_COUNT=springEase({duration:1.5,bounce:.2});
+const SP_POP=springEase({stiffness:200,damping:40});
+const SP_WORD=springEase({duration:.7,bounce:0});
+const SP_HDR=springEase({duration:1,bounce:0});
+const TAB_EASE='cubic-bezier(.12,.23,.17,.99)';
+/* WAAPI with a safe fallback where linear() easing is not supported */
+function anim(el,kf,o){ try{return el.animate(kf,o);}catch(e){return el.animate(kf,Object.assign({},o,{easing:'cubic-bezier(.16,.84,.3,1)'}));} }
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- hero load-in ---------- */
+const heroBg=$('#heroBg'), hero=$('.hero');
+heroBg.animate([{opacity:.001},{opacity:1}],{duration:1200,easing:'cubic-bezier(.44,0,.11,1)',fill:'forwards'});
+$$('.ap').forEach(el=>{
+  const d=parseFloat(el.dataset.d||0)*1000, op=parseFloat(el.dataset.o||1);
+  anim(el,[{opacity:.001,transform:'translateY(16px)'},{opacity:op,transform:'none'}],{duration:SP_HERO.duration,easing:SP_HERO.easing,delay:d,fill:'both'});
+});
+
+/* ---------- Lenis glide (reference: duration 1.5) ---------- */
+const lenis=new Lenis({duration:1.5});
+function raf(t){lenis.raf(t);requestAnimationFrame(raf)} requestAnimationFrame(raf);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a)return;
+  const id=a.getAttribute('href'); if(id==='#'){e.preventDefault();return;}
+  const t=$(id); if(!t)return; e.preventDefault(); closeMenu(); lenis.scrollTo(t,{offset:id==='#top'?0:-20});
+});
+
+/* hero parallax: picture moves at 10% of scroll */
+let heroH=hero.offsetHeight;
+function parallax(y){ if(y<=heroH+50) heroBg.style.transform='translate3d(0,'+(y*0.1).toFixed(1)+'px,0)'; }
+
+/* ---------- ticker: the fourteen towns, stepped at ~30fps and only while the hero is on screen ---------- */
+const TOWNS=[['Greenwich','CT'],['Old Greenwich','CT'],['Cos Cob','CT'],['Stamford','CT'],['North Stamford','CT'],['Darien','CT'],['Norwalk','CT'],['Rye','NY'],['Rye Brook','NY'],['Port Chester','NY'],['Purchase','NY'],['Armonk','NY'],['Mamaroneck','NY'],['Scarsdale','NY']];
+const tick=$('#tick');
+for(let r=0;r<3;r++)TOWNS.forEach(([n,s])=>{const li=document.createElement('li');li.innerHTML=n+'<b>'+s+'</b>';tick.appendChild(li);});
+let tickX=0,tickW=0,tickOn=false,tickLast=0,tickRaf=0;
+function tickMeasure(){ const a=tick.children[0],b=tick.children[TOWNS.length]; tickW=b.offsetLeft-a.offsetLeft; }
+function tickStep(now){
+  if(!tickOn){tickRaf=0;return;}
+  if(now-tickLast>=33){ const dt=Math.min(100,now-tickLast||33); tickLast=now; tickX=(tickX+15*dt/1000)%(tickW||1); tick.style.transform='translate3d('+(-58-tickX).toFixed(1)+'px,0,0)'; }
+  tickRaf=requestAnimationFrame(tickStep);
+}
+new IntersectionObserver(es=>{ tickOn=es[0].isIntersecting&&!document.hidden; if(tickOn&&!tickRaf){tickMeasure();tickLast=performance.now();tickRaf=requestAnimationFrame(tickStep);} }).observe($('.ticker'));
+
+/* ---------- header: tint by section + hide on scroll down, show on scroll up ---------- */
+const hdr=$('#hdr'), menu=$('#menu'), root=document.documentElement; let lastY=0, hidden=false, hdrAnim=null;
+root.classList.add('hdr-on');
+const zones=$$('[data-hv]');
+function setHidden(h){ if(h===hidden)return; hidden=h; root.classList.toggle('hdr-on',!h); const cur=getComputedStyle(hdr).transform; hdrAnim&&hdrAnim.cancel();
+  hdrAnim=anim(hdr,[{transform:cur==='none'?'translateY(0)':cur},{transform:h?'translateY(-90px)':'translateY(0)'}],{duration:SP_HDR.duration,easing:SP_HDR.easing,delay:200,fill:'forwards'}); }
+function headerUpdate(y){
+  if(menu.classList.contains('open'))return;
+  if(y<=4){hdr.dataset.v='top';}
+  else{ for(const z of zones){const r=z.getBoundingClientRect(); if(r.top<=35&&r.bottom>35){hdr.dataset.v=z.dataset.hv;break;}} }
+  if(y>lastY+1&&y>71)setHidden(true); else if(y<lastY-1||y<=71)setHidden(false);
+  lastY=y;
+}
+const burger=$('.burger');
+function closeMenu(){ if(!menu.classList.contains('open'))return; menu.classList.remove('open');hdr.classList.remove('open');menu.setAttribute('aria-hidden','true');burger.setAttribute('aria-expanded','false');lenis.start();headerUpdate(scrollY); }
+burger.addEventListener('click',()=>{const o=!menu.classList.contains('open'); if(!o){closeMenu();return;}
+  menu.classList.add('open');hdr.classList.add('open');menu.setAttribute('aria-hidden','false');burger.setAttribute('aria-expanded','true');hdr.dataset.v='dark';lenis.stop();
+  $$('.mi',menu).forEach((a,i)=>a.style.transitionDelay=(i*0.06)+'s');});
+
+/* ---------- in-view helpers ---------- */
+function onView(els,cb,thr=.5,once=true){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cb(e.target,true);if(once)io.unobserve(e.target);}else if(!once)cb(e.target,false);}),{threshold:thr});els.forEach(el=>io.observe(el));}
+/* section heads and blocks: one-time rise y16 (hero spring) */
+$$('.rv').forEach(el=>{el.style.opacity=0;el.style.transform='translateY(16px)';});
+onView($$('.rv'),el=>{anim(el,[{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:SP_HERO.duration,easing:SP_HERO.easing,fill:'forwards'}).finished.then(()=>{el.style.opacity='';el.style.transform='';}).catch(()=>{});},.15);
+/* metric cards rise: y30, spring(duration 1.5, bounce .2), delays 0/.1/.2 */
+$$('.rise').forEach(el=>{el.style.opacity=0;el.style.transform='translateY(30px)';});
+onView($$('.rise'),el=>anim(el,[{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:SP_COUNT.duration,easing:SP_COUNT.easing,delay:parseFloat(el.dataset.sd||0)*1000,fill:'forwards'}),.35);
+/* count-ups: 0 -> true figure over 2 s easeOut, reset when out of view (reference behaviour) */
+const easeOut=t=>1-Math.pow(1-t,2.2);
+onView($$('.counter'),(el,inn)=>{
+  const end=+el.dataset.end,dec=+(el.dataset.dec||0);
+  cancelAnimationFrame(el._r);
+  if(!inn){el.textContent=(0).toFixed(dec);return;}
+  const t0=performance.now();const step=now=>{const p=Math.min(1,(now-t0)/2000);el.textContent=(end*easeOut(p)).toFixed(dec);if(p<1)el._r=requestAnimationFrame(step);};el._r=requestAnimationFrame(step);
+},.1,false);
+/* metric cards + word stagger: card y20 spring(200/40); words y10, spring .7 s, 20 ms apart after 200 ms */
+$$('.words').forEach(el=>{el.innerHTML=el.textContent.trim().split(' ').map(w=>'<span class="w">'+w+'</span>').join(' ');});
+$$('.pop').forEach(el=>{el.style.opacity=0;el.style.transform='translateY(20px)';$$('.w',el).forEach(w=>{w.style.opacity=.001;w.style.transform='translateY(10px)';});});
+onView($$('.pop'),el=>{
+  anim(el,[{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:SP_POP.duration,easing:SP_POP.easing,fill:'forwards'});
+  $$('.w',el).forEach((w,i)=>anim(w,[{opacity:.001,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:SP_WORD.duration,easing:SP_WORD.easing,delay:200+i*20,fill:'forwards'}));
+},.3);
+
+/* ---------- SIGNATURE 1: sticky numbered scroll-spy ---------- */
+const side=$('#side'), sideItems=$$('#side a'), cards=$$('#cards .card'), cardsBox=$('#cards'), spyProg=$('#spyProg');
+let active=0;
+function sizeSub(){ sideItems.forEach((a,j)=>{const s=$('.s',a);s.style.height=j===active?s.scrollHeight+'px':'0px';}); }
+function setActive(i){ if(i===active)return; active=i; sideItems.forEach((a,j)=>a.classList.toggle('on',j===i)); sizeSub(); }
+sizeSub();
+function spy(){ const vh=innerHeight; const box=cardsBox.getBoundingClientRect(); if(box.bottom<-200||box.top>vh+200)return; let best=-1;
+  cards.forEach((c,i)=>{const r=c.getBoundingClientRect();const vis=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0));if(vis/Math.min(r.height,vh)>=.5)best=i;});
+  if(best>=0)setActive(best);
+  spyProg.style.transform='scaleX('+Math.max(0,Math.min(1,(vh*.5-box.top)/box.height)).toFixed(3)+')'; }
+sideItems.forEach((a,i)=>a.addEventListener('click',()=>lenis.scrollTo(cards[i],{offset:-(side.offsetHeight<120?side.offsetHeight+84:100)})));
+
+/* ---------- SIGNATURE 2: auto-advancing service tabs (5 s each, runs only while on screen) ---------- */
+const SVC=[
+  {t:'Heating',ic:'heating',p:'Boilers, furnaces, heat pumps, mini-splits and water heaters, looked after by one family team you can text at any hour.',img:'../img/p-boiler5.webp',pos:'50% 62%',v:'Get the most from the system you have.',l:'Giuliani job · Gas boiler with copper sweeping to the wall',alt:'A gas boiler with copper pipework sweeping to the wall'},
+  {t:'Furnace repair',ic:'furnace',p:'Gas or electric furnace acting up? Find out exactly what failed, see the price first, and usually have heat again that day.',img:'../img/p-furnace7.webp',pos:'50% 45%',v:'Warm air, back on',l:'Giuliani job · A Ruud furnace beside the water heater',alt:'A Ruud furnace beside a water heater'},
+  {t:'Furnace replacement',ic:'furnace-new',p:'A new gas or electric furnace chosen for your house and your plans, with every detail written down before you commit.',img:'../img/cine/furnace.jpg',pos:'50% 50%',v:'The right furnace, sized honestly',l:'Furnace replacement · Greenwich, CT',alt:''},
+  {t:'Boiler repair',ic:'boiler',p:'Banging pipes, cold radiators or a boiler that won’t stay lit, traced to the real cause and priced before anything is touched.',img:'../img/jack-unit.webp',pos:'50% 30%',v:'Cold radiators, warm again',l:'Giuliani job · Working a boiler among the zone pipes',alt:'Jack Giuliani working on a boiler among the zone pipes'},
+  {t:'Boiler replacement',ic:'boiler-new',p:'A new gas or electric boiler picked with a specialist’s honest advice, written out in full, and usually fitted in a day.',img:'../img/p-install.webp',pos:'50% 55%',v:'Old boiler out, steady heat',l:'Giuliani job · Twin boilers piped in fresh copper',alt:'Twin boilers piped in fresh copper'},
+  {t:'Air conditioning',ic:'cooling',p:'Central air, ductless and heat pumps fixed or fitted, with straight advice on whether your current unit still has years left.',img:'../img/cine/condenser.jpg',pos:'50% 50%',v:'Cool rooms on hot days',l:'Air conditioning · Greenwich, CT',alt:''},
+  {t:'Indoor air quality',ic:'air',p:'Air testing, then the right fix: better filtration, UV light or humidity control for allergies, mold worries or dry air.',img:'../img/humidifier.webp',pos:'50% 40%',v:'Cleaner air for your family',l:'Giuliani job · An Aprilaire humidifier on the furnace duct',alt:'An Aprilaire humidifier mounted on a furnace duct'}];
+const tabs=$('#tabs'), panel=$('#panel');
+const svgIc=(n,c)=>'<svg class="ic '+c+'" aria-hidden="true" focusable="false"><use href="../img/icons.svg#'+n+'"/></svg>';
+SVC.forEach((s,i)=>{const d=document.createElement('button');d.className='tab';d.type='button';d.setAttribute('role','tab');d.innerHTML=svgIc(s.ic,'ic-lg')+'<span>'+s.t+'</span><span class="bar"><i></i></span>';d.onclick=()=>showTab(i);tabs.appendChild(d);});
+function panelHTML(s){return '<div class="pl"><div class="tx">'+svgIc(s.ic,'ic-lg pic fadein')+'<h3 class="h4 fadein">'+s.t+'</h3><p class="small fadein">'+s.p+'</p></div><div class="fadein"><a class="more" href="#">More on '+s.t.toLowerCase()+' <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div></div><div class="pr"><img class="ph" src="'+s.img+'" style="object-position:'+s.pos+'" alt="'+s.alt+'"><div class="shade"></div><div class="st fadein"><div class="v">'+s.v+'</div><span class="mono">'+s.l+'</span></div></div>';}
+let tabI=-1,tabTimer=null,barAnim=null,tabsSeen=false;
+function tabSchedule(){ clearTimeout(tabTimer); if(!tabsSeen||!barAnim)return; const left=Math.max(60,5000-(barAnim.currentTime||0)); tabTimer=setTimeout(()=>showTab((tabI+1)%SVC.length),left); }
+function showTab(i){
+  tabI=i; [...tabs.children].forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i);});
+  panel.innerHTML=panelHTML(SVC[i]);
+  $$('.fadein',panel).forEach((el,k)=>el.animate([{opacity:.001,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:1000,easing:TAB_EASE,delay:k*100,fill:'both'}));
+  $('img.ph',panel).animate([{opacity:.001},{opacity:1}],{duration:400,easing:'cubic-bezier(.58,.01,.29,.95)',fill:'both'});
+  barAnim&&barAnim.cancel();
+  barAnim=$('.bar i',tabs.children[i]).animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5000,easing:'steps(150,end)',fill:'forwards'} /* 30 steps a second */);
+  if(!tabsSeen)barAnim.pause();
+  tabSchedule();
+}
+showTab(0);
+new IntersectionObserver(es=>{ tabsSeen=es[0].isIntersecting; if(tabsSeen){barAnim&&barAnim.play();tabSchedule();}else{barAnim&&barAnim.pause();clearTimeout(tabTimer);} },{threshold:.05}).observe($('#soltabs'));
+addEventListener('load',()=>SVC.slice(1).forEach(s=>{const im=new Image();im.src=s.img;}));
+
+/* ---------- review cards: hover / tap to expand ---------- */
+const tcs=$$('.tc');
+tcs.forEach(c=>{const f=()=>{tcs.forEach(x=>x.classList.toggle('on',x===c));};c.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover) and (min-width:810px)').matches)f();});c.addEventListener('click',f);});
+
+/* ---------- FAQ accordion ---------- */
+$$('.qa').forEach(q=>$('button',q).addEventListener('click',()=>{const o=!q.classList.contains('open');$$('.qa').forEach(x=>{x.classList.toggle('open',x===q&&o);$('button',x).setAttribute('aria-expanded',x===q&&o);});}));
+
+/* ---------- scroll work: only when the scroll position changes ---------- */
+let sy=-1;
+function onScroll(){ const y=scrollY; if(y===sy)return; sy=y; parallax(y); headerUpdate(y); spy(); }
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{heroH=hero.offsetHeight;tickMeasure();sizeSub();sy=-1;onScroll();});
+document.fonts&&document.fonts.ready.then(()=>{tickMeasure();sizeSub();});
+onScroll();
+</script>
+<script defer src="../img/icons-motion.js"></script>
+</body>
+</html>

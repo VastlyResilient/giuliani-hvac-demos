@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Heating & Air Conditioning in Greenwich, CT · design preview A</title>
+<!-- Design preview A for Giuliani Air Conditioning & Heating, rebuilt from the Gen Studio Framer template's layout, type and motion (library ref framer33-gen-studio). Company photos are their own; facts from research.md (2026-12-08). -->
+<link rel="icon" href="../img/crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=new-title@500&f[]=general-sans@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<script>/* font variations from other Framer templates: ?font=antonio (Net Folio) | newtitle (Atlas Studio) | playfair (Firma) */
+(function(){var f=new URLSearchParams(location.search).get('font');if(f)document.documentElement.setAttribute('data-font',f);})();</script>
+<style>
+:root{
+  --ink:#121212; --paper:#fffcfb; --red:#e2302a; --sky:#4f7fb5; --grey:#808080;
+  --ink60:rgba(18,18,18,.6); --paper60:rgba(255,252,251,.6); --paper15:rgba(255,252,251,.15);
+  --serif:"Instrument Serif","Times New Roman",serif; --sans:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block}
+a{color:inherit;text-decoration:none}
+
+/* ---------- NAV PILL (left button = call, owner rule: call always on screen) ---------- */
+.nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:50;width:390px;height:60px;background:rgba(18,18,18,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:30px;overflow:hidden;
+  transition:height .55s cubic-bezier(.44,0,.2,1)}
+.nav.open{height:640px;background:var(--ink)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:6px;height:60px}
+.nav-btn{width:64px;height:46px;border-radius:30px;display:grid;place-items:center;cursor:pointer;border:0}
+.light{background:var(--paper15);border-radius:96px}
+.ham{background:var(--red);position:relative}
+.ham i{position:absolute;left:14px;width:36px;height:2px;background:var(--paper);transition:transform .35s cubic-bezier(.44,0,.2,1),opacity .2s}
+.ham i:nth-child(1){top:14px}.ham i:nth-child(2){top:22px}.ham i:nth-child(3){top:30px}
+.nav.open .ham i:nth-child(1){transform:translateY(8px) rotate(45deg) scaleX(.6)}
+.nav.open .ham i:nth-child(2){opacity:0}
+.nav.open .ham i:nth-child(3){transform:translateY(-8px) rotate(-45deg) scaleX(.6)}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-style:italic;font-size:34px;line-height:1;color:var(--paper);letter-spacing:-1px;text-transform:uppercase}
+.logo img{width:30px;height:30px;border-radius:50%}
+.menu{text-align:center;color:var(--paper);padding-top:6px;opacity:0;transition:opacity .3s .1s}
+.nav.open .menu{opacity:1}
+.menu .lbl{font:600 12px/12px var(--sans);color:var(--grey);text-transform:uppercase;margin:22px 0 14px}
+.menu a{display:block;font:400 32px/48px var(--serif);text-transform:uppercase;color:var(--paper)}
+.menu .mail{font:500 14px/20px var(--sans);color:var(--grey);text-transform:uppercase;margin-top:6px}
+
+/* ---------- HERO (sticky, page slides over it) ---------- */
+.hero{position:sticky;top:0;height:100vh;overflow:clip;z-index:0}
+.hero-bg{position:absolute;inset:0;background:var(--sky)}
+.hero-photo{position:absolute;left:50%;top:0;height:100%;width:min(62vw,82vh);margin-left:calc(min(62vw,82vh) / -2);object-fit:cover;object-position:50% 40%;z-index:2;will-change:transform}
+.hero-grade{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,30,48,0) 0%,rgba(18,30,48,.18) 40%,rgba(18,30,48,.62) 100%)}
+.ticker{position:absolute;top:0;height:100%;overflow:hidden;z-index:3}
+.ticker .track{will-change:transform}
+.ticker img{object-fit:cover}
+.t1{left:24px;width:150px}.t2{left:174px;width:124px}.t3{right:174px;width:124px}.t4{right:24px;width:150px}
+.t1 img,.t4 img{width:150px;height:190px;margin-bottom:524px}
+.t2 img,.t3 img{width:124px;height:157px;margin-bottom:625px}
+.curtain{position:absolute;top:-60px;height:calc(100% + 120px);width:50%;background:var(--red);z-index:6;will-change:transform}
+.curtain.l{left:0}.curtain.r{right:0}
+.hero-content{position:absolute;inset:24px;z-index:5;color:var(--paper);pointer-events:none}
+.titles{position:absolute;left:0;right:0;top:calc(100% - 444px);height:444px}
+.sub{font:400 30px/36px var(--serif);text-transform:uppercase;text-align:center;height:36px;will-change:transform}
+.h1wrap{overflow:hidden;width:1000px;max-width:100%;margin:36px auto 0;height:288px}
+.h1{font:italic 400 160px/144px var(--serif);letter-spacing:-4.8px;text-transform:uppercase;text-align:center}
+.conent{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:auto}
+.conent .side{font:600 12px/16px var(--sans);text-transform:uppercase;width:230px}
+.conent .side.r{text-align:right}
+.stars{color:#ffc83d;letter-spacing:1px}
+.ctas{display:flex;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:30px;font:600 14px/14px var(--sans);text-transform:uppercase;letter-spacing:.2px;transition:transform .3s,background .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:var(--paper)}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.paper{background:var(--paper);color:var(--ink)}
+.btn svg{width:16px;height:16px}
+.tok{display:inline-block;will-change:transform,opacity}
+
+/* ---------- MAIN (slides over hero) ---------- */
+main{position:relative;z-index:1;background:var(--paper)}
+.why{padding:200px 24px 160px;text-align:center}
+.eyebrow{font:400 24px/28.8px var(--serif);color:var(--red);text-transform:uppercase}
+.statement{font:400 60px/72px var(--serif);letter-spacing:-1.2px;max-width:700px;margin:34px auto 0}
+.statement .r{color:var(--red)}
+.caption{font:500 16px/20px var(--sans);color:var(--grey);text-transform:uppercase;width:340px;margin:58px auto 0}
+.why-cards{display:flex;justify-content:center;gap:40px;margin-top:80px}
+.why-card{width:200px;text-align:center}
+.why-card img{width:160px;height:124px;object-fit:cover;margin:0 auto 18px}
+.why-card b{display:block;font:400 26px/28px var(--serif);text-transform:uppercase;font-weight:400}
+.why-card span{display:block;font:500 13px/17px var(--sans);color:var(--grey);text-transform:uppercase;margin-top:8px}
+
+.sec-head{position:relative;padding:40px 24px 28px;text-align:center}
+.big{font:italic 400 140px/168px var(--serif);letter-spacing:-2.8px;text-transform:uppercase;display:inline-block;position:relative}
+.big .tl{position:absolute;left:-96px;top:-6px;font:normal 400 24px/28.8px var(--serif);letter-spacing:0;color:var(--red)}
+.big .br{position:absolute;right:-110px;bottom:2px;font:normal 400 24px/28.8px var(--serif);letter-spacing:0;color:var(--red)}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;margin-top:4px}
+.meta .k{font:600 12px/12px var(--sans);color:var(--ink60);text-transform:uppercase;width:182px;margin-top:20px}
+.meta .k.r{text-align:right}
+.meta p{font:500 16px/18px var(--sans);color:var(--grey);text-transform:uppercase;width:340px}
+
+/* ---------- SERVICES 2-column mosaic, right column at a different speed ---------- */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:40px 24px 160px}
+.svc-col{display:flex;flex-direction:column;gap:24px}
+.svc-col.slow{margin-top:180px;will-change:transform}
+.svc-card{position:relative;display:block;height:min(900px,62vw);overflow:hidden;color:var(--paper)}
+.svc-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,0,.1,1)}
+.svc-card:hover img{transform:scale(1.04)}
+.svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
+.svc-card .lab{position:absolute;left:28px;right:28px;bottom:26px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+.svc-card h3{font:400 36px/36px var(--serif);text-transform:uppercase}
+.svc-card small{font:600 12px/14px var(--sans);text-transform:uppercase;opacity:.85;text-align:right}
+
+/* ---------- BRANDS ticker ---------- */
+.brands{padding:40px 0 160px;text-align:center}
+.brands .statement{font-size:48px;line-height:58px;max-width:760px}
+.btrack{display:flex;gap:80px;white-space:nowrap;margin-top:60px;font:italic 400 44px/1 var(--serif);text-transform:uppercase;color:#b8b2ae;will-change:transform}
+.bwrap{overflow:hidden}
+
+/* ---------- RECENT JOBS: stacked window panels ---------- */
+.stack{position:relative}
+.panel{position:relative;height:100vh;overflow:clip;color:var(--paper);background:#0b0b0b}
+.panel .rail{position:absolute;left:0;right:0;top:-100vh;bottom:-100vh}
+.panel .fix{position:sticky;top:0;height:100vh;overflow:hidden}
+.panel .frame{position:absolute;inset:0;overflow:hidden}
+.panel .pimg{position:absolute;left:0;top:-10%;width:100%;height:calc(110% + 260px);object-fit:cover;object-position:50% 60%;will-change:transform;filter:saturate(1.05)}
+.panel .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.42))}
+.panel .center{position:absolute;left:50%;top:38%;transform:translate(-50%,-30%);display:flex;flex-direction:column;align-items:center}
+.panel .icon{width:34px;height:34px;border-radius:50%}
+.panel h3{font:400 36px/36px var(--serif);text-transform:uppercase;margin:16px 0 28px;white-space:nowrap}
+.panel .chip{width:200px;height:356px;object-fit:cover}
+.panel .bottom{position:absolute;left:32px;right:32px;bottom:32px;display:flex;justify-content:space-between;font:600 12px/12px var(--sans);text-transform:uppercase}
+.panel .bottom span.k{color:var(--paper60);margin-right:6px}
+
+/* ---------- REVIEWS ---------- */
+.reviews{padding:120px 24px 120px}
+.rv{display:grid;grid-template-columns:1fr 426px 1fr;gap:36px;align-items:center;margin-top:60px}
+.rv .q{font:italic 400 52px/58px var(--serif);text-align:center}
+.rv .q b{font-weight:400;color:var(--red)}
+.rv img{width:426px;height:532px;object-fit:cover}
+.rv .lab{font:500 16px/17.6px var(--sans);text-transform:uppercase;text-align:center;margin-bottom:24px}
+.rv .who{font:600 12px/16px var(--sans);text-transform:uppercase;color:var(--ink60);text-align:center;margin-top:20px}
+.feed{max-width:1100px;margin:110px auto 0;border-top:1px solid rgba(18,18,18,.15)}
+.feed .fi{display:grid;grid-template-columns:170px 1fr 120px;gap:24px;padding:26px 0;border-bottom:1px solid rgba(18,18,18,.15);align-items:baseline}
+.feed .d{font:600 12px/16px var(--sans);text-transform:uppercase;color:var(--ink60)}
+.feed p{font:400 26px/32px var(--serif)}
+.feed .s{font:600 12px/16px var(--sans);text-transform:uppercase;text-align:right;color:var(--red)}
+.feed-foot{display:flex;justify-content:center;margin-top:40px}
+
+/* ---------- REEL: DAY / NIGHT pinned scale-up ---------- */
+.reel{position:relative;background:var(--red);height:3825px}
+.reel .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.reel .media{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;z-index:2;overflow:hidden}
+.reel .media img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.reel .media::after{content:"";position:absolute;inset:0;background:rgba(12,16,24,.38)}
+.reel .words{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:.25em;z-index:3;pointer-events:none}
+.reel .word{font:italic 400 140px/168px var(--serif);letter-spacing:-2.8px;color:var(--paper);text-transform:uppercase;will-change:transform}
+.reel .note{position:absolute;left:0;right:0;bottom:28px;text-align:center;z-index:3;font:600 12px/14px var(--sans);text-transform:uppercase;color:var(--paper)}
+
+/* ---------- PROCESS table ---------- */
+.process{padding:220px 24px 200px;text-align:center}
+.ptable{width:600px;max-width:100%;margin:70px auto 44px;text-align:left;border-top:1px solid rgba(18,18,18,.15)}
+.ptable .pr{display:grid;grid-template-columns:60px 1fr;gap:16px;padding:22px 0;border-bottom:1px solid rgba(18,18,18,.15)}
+.ptable .n{font:400 24px/28px var(--serif);color:var(--red)}
+.ptable b{display:block;font:400 28px/30px var(--serif);text-transform:uppercase;font-weight:400}
+.ptable span{display:block;font:500 15px/21px var(--sans);color:var(--grey);margin-top:6px}
+
+/* ---------- TEAM: pinned portrait + giant two lines ---------- */
+.team{position:relative;height:3000px}
+.team .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.team .por{position:relative;width:320px;height:420px;z-index:2}
+.team .por img{width:100%;height:100%;object-fit:cover}
+.team .tag{position:absolute;left:12px;bottom:12px;background:var(--paper);font:600 12px/12px var(--sans);text-transform:uppercase;padding:8px 10px}
+.team .tline{font:italic 400 120px/108px var(--serif);letter-spacing:-3px;text-transform:uppercase;text-align:center;margin-top:-40px;z-index:3;position:relative}
+.team .fl{position:absolute;object-fit:cover;z-index:1;will-change:transform}
+.team .blk{position:absolute;background:var(--red);z-index:4;will-change:transform}
+
+/* ---------- BOOK (labelled demo form) ---------- */
+.book{padding:120px 24px 160px;text-align:center}
+.bform{max-width:640px;margin:56px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:28px 24px;text-align:left}
+.bform label{display:block;font:600 12px/12px var(--sans);text-transform:uppercase;color:var(--ink60);margin-bottom:10px}
+.bform input,.bform select{width:100%;border:0;border-bottom:1px solid rgba(18,18,18,.35);background:transparent;font:400 24px/34px var(--serif);padding:4px 0;color:var(--ink);border-radius:0;-webkit-appearance:none;appearance:none}
+.bform .full{grid-column:1/-1}
+.bform .row{grid-column:1/-1;display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.demo-note{font:500 13px/18px var(--sans);color:var(--grey);text-transform:uppercase;margin-top:18px}
+
+/* ---------- FOOTER ---------- */
+.ftitle{padding:120px 24px 60px;text-align:center}
+.ftitle .big{font-size:180px;line-height:180px}
+.fstrip{display:flex;gap:12px;overflow:hidden;padding:0 0 0 12px}
+.fstrip img{width:320px;height:400px;object-fit:cover;flex:none}
+.foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:60px 24px 40px;text-align:center}
+.foot .lbl{font:400 22px/26px var(--serif);color:var(--red);text-transform:uppercase;margin-bottom:18px}
+.foot p,.foot a{display:block;font:500 13px/22px var(--sans);text-transform:uppercase}
+.fine{text-align:center;padding:16px 24px 110px;font:500 12px/18px var(--sans);color:var(--grey);text-transform:uppercase}
+
+/* ---------- MOBILE (same sequence, re-composed) ---------- */
+@media (max-width:809px){
+  .nav{width:auto;left:12px;right:12px;transform:none}
+  .t2,.t3{display:none}
+  .t1{left:10px;width:72px}.t4{right:10px;width:72px}
+  .t1 img,.t4 img{width:72px;height:92px;margin-bottom:380px}
+  .hero-photo{left:0;width:100%;margin-left:0}
+  .titles{top:auto;bottom:150px;height:200px}
+  .sub{font-size:18px;line-height:22px;height:22px;padding:0 10px}
+  .h1wrap{width:100%;height:120px;margin-top:12px}
+  .h1{font-size:58px;line-height:52.2px;letter-spacing:-1.74px}
+  .conent{flex-direction:column;align-items:center;gap:12px}
+  .conent .side{width:auto;text-align:center}
+  .conent .side.r{display:none}
+  .btn{height:46px;padding:0 18px;font-size:13px}
+  .why{padding:80px 24px 90px}
+  .eyebrow{font-size:18px;line-height:21.6px}
+  .statement{font-size:32px;line-height:35.2px;letter-spacing:-.64px;max-width:342px;margin-top:24px}
+  .caption{font-size:13px;line-height:17px;margin-top:28px;width:300px}
+  .why-cards{flex-direction:column;align-items:center;gap:30px;margin-top:48px}
+  .big{font-size:60px;line-height:52px;letter-spacing:-2.4px}
+  .big .tl,.big .br,.meta .k{display:none}
+  .meta{justify-content:center;margin-top:10px}.meta p{font-size:13px;line-height:16px;width:320px}
+  .svc{grid-template-columns:1fr;gap:16px;padding:24px 16px 90px}
+  .svc-col.slow{margin-top:0}
+  .svc-card{height:440px}
+  .svc-card h3{font-size:26px;line-height:28px}
+  .brands{padding:20px 0 90px}.brands .statement{font-size:30px;line-height:34px}
+  .btrack{font-size:30px;gap:44px;margin-top:36px}
+  .panel h3{font-size:22px;line-height:24.2px}
+  .panel .chip{width:178px;height:318px}
+  .panel .bottom{left:24px;right:24px;bottom:24px}
+  .panel .bottom .mid{display:none}
+  .reviews{padding:80px 16px}
+  .rv{grid-template-columns:1fr;gap:28px}.rv .q{font-size:32px;line-height:35.2px}.rv img{width:100%;height:420px}
+  .feed{margin-top:60px}.feed .fi{grid-template-columns:1fr;gap:6px}.feed .s{text-align:left}
+  .feed p{font-size:22px;line-height:27px}
+  .reel{height:2600px}
+  .reel .word{font-size:52px;line-height:48px;letter-spacing:-2px}
+  .team .fl{width:64px!important;height:82px!important}
+  .team .fl{top:9%!important}
+  .team .fl:nth-child(2),.team .fl:nth-child(4){top:auto!important;bottom:6%}
+  .process{padding:110px 20px}
+  .ptable b{font-size:22px;line-height:24px}
+  .team{height:2200px}
+  .team .por{width:240px;height:315px}
+  .team .tline{font-size:54px;line-height:50px;letter-spacing:-1.5px;margin-top:-22px}
+  .book{padding:80px 20px 100px}
+  .bform{grid-template-columns:1fr}
+  .bform input,.bform select{font-size:20px}
+  .ftitle .big{font-size:70px;line-height:70px}
+  .fstrip img{width:180px;height:225px}
+  .foot{grid-template-columns:1fr;gap:36px}
+}
+/* ===== Font variations (Bobby, 2026-12-08: "change the text font to another framer text variation") ===== */
+/* 1. Antonio + Satoshi, from Net Folio (framer21-net-folio): caps, weight 400, tight tracking */
+html[data-font="antonio"]{--serif:"Antonio","Arial Narrow",sans-serif;--sans:"Satoshi",system-ui,sans-serif}
+html[data-font="antonio"] .h1,html[data-font="antonio"] .big,html[data-font="antonio"] .reel .word,html[data-font="antonio"] .team .tline,html[data-font="antonio"] .logo{font-style:normal}
+html[data-font="antonio"] .h1{font-size:150px;line-height:144px;letter-spacing:-4.5px}
+html[data-font="antonio"] .big,html[data-font="antonio"] .reel .word{font-size:124px;letter-spacing:-2.6px}
+html[data-font="antonio"] .team .tline{font-size:108px;letter-spacing:-3px}
+html[data-font="antonio"] .statement{font-size:52px;line-height:64px;letter-spacing:-1.2px}
+html[data-font="antonio"] .rv .q{font-style:normal;font-size:46px;line-height:54px}
+html[data-font="antonio"] .logo{font-size:30px;letter-spacing:-1px}
+/* 2. New Title + General Sans, from Atlas Studio (framer33-atlas-studio): weight 500, line-height .9 */
+html[data-font="newtitle"]{--serif:"New Title","Arial Narrow",sans-serif;--sans:"General Sans",system-ui,sans-serif}
+html[data-font="newtitle"] .h1,html[data-font="newtitle"] .big,html[data-font="newtitle"] .reel .word,html[data-font="newtitle"] .team .tline,html[data-font="newtitle"] .logo,html[data-font="newtitle"] .rv .q{font-style:normal;font-weight:500}
+html[data-font="newtitle"] .h1{font-size:160px;line-height:144px;letter-spacing:0}
+html[data-font="newtitle"] .big,html[data-font="newtitle"] .reel .word{letter-spacing:0}
+html[data-font="newtitle"] .statement,html[data-font="newtitle"] .feed p{font-family:var(--sans);font-weight:500;font-size:44px;line-height:52px;letter-spacing:-.5px}
+html[data-font="newtitle"] .feed p{font-size:22px;line-height:30px}
+html[data-font="newtitle"] .team .tline{letter-spacing:0}
+/* 3. Playfair Display (caps, italic lead) + DM Sans, from Firma (framer33-firma): wider, so sizes come down */
+html[data-font="playfair"]{--serif:"Playfair Display",Georgia,serif}
+html[data-font="playfair"] .h1{font-size:116px;line-height:112px;letter-spacing:-6px}
+html[data-font="playfair"] .big,html[data-font="playfair"] .reel .word{font-size:104px;line-height:124px;letter-spacing:-5px}
+html[data-font="playfair"] .team .tline{font-size:88px;line-height:88px;letter-spacing:-4.5px}
+html[data-font="playfair"] .statement{font-size:48px;line-height:58px;letter-spacing:-1.8px}
+html[data-font="playfair"] .rv .q{font-size:42px;line-height:48px;letter-spacing:-1px}
+html[data-font="playfair"] .logo{font-size:26px;letter-spacing:-1.2px}
+html[data-font="playfair"] .h1wrap{height:240px}
+@media (max-width:809px){
+  html[data-font="antonio"] .h1{font-size:60px;line-height:56px;letter-spacing:-1.6px}
+  html[data-font="antonio"] .big,html[data-font="antonio"] .reel .word{font-size:56px;line-height:52px;letter-spacing:-1.4px}
+  html[data-font="antonio"] .team .tline{font-size:52px;line-height:50px;letter-spacing:-1.4px}
+  html[data-font="antonio"] .statement{font-size:30px;line-height:35px;letter-spacing:-.6px}
+  html[data-font="antonio"] .rv .q{font-size:30px;line-height:35px}
+  html[data-font="newtitle"] .h1{font-size:62px;line-height:56px}
+  html[data-font="newtitle"] .big,html[data-font="newtitle"] .reel .word{font-size:58px;line-height:52px}
+  html[data-font="newtitle"] .team .tline{font-size:54px;line-height:50px}
+  html[data-font="newtitle"] .statement{font-size:28px;line-height:34px}
+  html[data-font="playfair"] .h1{font-size:46px;line-height:46px;letter-spacing:-2.4px}
+  html[data-font="playfair"] .h1wrap{height:100px}
+  html[data-font="playfair"] .big,html[data-font="playfair"] .reel .word{font-size:44px;line-height:44px;letter-spacing:-2px}
+  html[data-font="playfair"] .team .tline{font-size:40px;line-height:40px;letter-spacing:-1.8px}
+  html[data-font="playfair"] .statement{font-size:28px;line-height:33px;letter-spacing:-1px}
+  html[data-font="playfair"] .rv .q{font-size:28px;line-height:32px}
+}
+
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="nav-top">
+    <a class="nav-btn light" href="tel:+12038201776" aria-label="Call (203) 820-1776"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fffcfb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <a class="logo" href="#top"><img src="../img/crest.png" alt="">Giuliani</a>
+    <button class="nav-btn ham" id="ham" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+  <div class="menu">
+    <div class="lbl">Navigation</div>
+    <a href="#services">Services</a><a href="#jobs">Recent jobs</a><a href="#reviews">Reviews</a><a href="#jack">About Jack</a><a href="#book">Book online</a>
+    <div class="lbl" style="margin-top:30px">Call or text, 24/7</div>
+    <a href="tel:+12038201776" style="font-size:28px">(203) 820-1776</a>
+    <div class="mail">office@giulianihvac.com</div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <img class="hero-photo" id="heroPhoto" src="../img/van-colonial.webp" alt="Giuliani Air Conditioning & Heating van parked outside a white colonial home, next to a new outdoor AC unit">
+  <div class="hero-grade"></div>
+  <div class="ticker t1" data-phase="450" data-speed="-50" data-cycle="2856"><div class="track">
+    <img src="../img/p-boiler1.webp" alt=""><img src="../img/ac-dual.webp" alt=""><img src="../img/p-furnace2.webp" alt=""><img src="../img/split-house2.webp" alt="">
+  </div></div>
+  <div class="ticker t2" data-phase="698" data-speed="-60" data-cycle="3128"><div class="track">
+    <img src="../img/jack-boiler.webp" alt=""><img src="../img/humidifier-sq.webp" alt=""><img src="../img/p-furnace7.webp" alt=""><img src="../img/van-front.webp" alt="">
+  </div></div>
+  <div class="ticker t3" data-phase="583" data-speed="60" data-cycle="3128"><div class="track">
+    <img src="../img/p-boiler5.webp" alt=""><img src="../img/jack-unit.webp" alt=""><img src="../img/attic.webp" alt=""><img src="../img/furnace-new.webp" alt="">
+  </div></div>
+  <div class="ticker t4" data-phase="643" data-speed="50" data-cycle="2856"><div class="track">
+    <img src="../img/cooling.webp" alt=""><img src="../img/p-furnace4.webp" alt=""><img src="../img/van-magnolia.webp" alt=""><img src="../img/boiler-fixed.webp" alt="">
+  </div></div>
+  <div class="curtain l" id="curtL"></div>
+  <div class="curtain r" id="curtR"></div>
+  <div class="hero-content">
+    <div class="titles">
+      <div class="sub" id="sub" data-split="char">Heating &amp; AC · Greenwich, CT</div>
+      <div class="h1wrap"><h1 class="h1" id="h1" data-split="word">No heat?<br>Text Jack.</h1></div>
+    </div>
+    <div class="conent" id="conent">
+      <a class="side" href="#reviews"><span class="stars">★★★★★</span> 5.0 on Google<br>109 reviews</a>
+      <div class="ctas"><a class="btn red" href="tel:+12038201776">Call (203) 820-1776</a><a class="btn paper" href="#book">Book online</a></div>
+      <div class="side r">Call or text 24/7<br>CT Lic. WC-36932-H23</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="why">
+    <div class="eyebrow">Why Giuliani</div>
+    <p class="statement inview" data-split="word"><span class="r">Neighbors, not a call center.</span> Text day or night and deal directly with Jack and his family.</p>
+    <p class="caption">Family-owned in Greenwich. Licensed and insured. Repairs, installs and upkeep for gas, propane and electric systems.</p>
+    <div class="why-cards">
+      <div class="why-card"><img src="../img/jack-split.webp" alt="Jack servicing a ductless wall unit"><b>24/7 service</b><span>Call or text any hour</span></div>
+      <div class="why-card"><img src="../img/boiler-room.webp" alt="A clean boiler and water heater install"><b>Honest advice</b><span>Repair first, replace when it pays</span></div>
+      <div class="why-card"><img src="../img/van-lawn.webp" alt="Giuliani van on a Greenwich lawn"><b>Clear pricing</b><span>Free estimates in writing</span></div>
+    </div>
+  </section>
+
+  <section class="sec-head" id="services">
+    <div class="big"><span class="tl">What we</span>Services<span class="br">Fix &amp; fit</span></div>
+    <div class="meta"><span class="k">04 Services</span><p>Heating, cooling and cleaner air for homes in Fairfield and Westchester counties.</p><span class="k r">All brands</span></div>
+  </section>
+  <section class="svc">
+    <div class="svc-col">
+      <a class="svc-card" href="#book"><img src="../img/p-boiler6.webp" alt="A new boiler installed in a basement"><div class="lab"><h3>Boilers</h3><small>Repair<br>&amp; replacement</small></div></a>
+      <a class="svc-card" href="#book"><img src="../img/p-ac-house.webp" alt="A new outdoor AC unit beside a home"><div class="lab"><h3>Air conditioning</h3><small>Repair, replace<br>&amp; service</small></div></a>
+    </div>
+    <div class="svc-col slow" id="slowCol">
+      <a class="svc-card" href="#book"><img src="../img/p-install.webp" alt="A new furnace and ductwork"><div class="lab"><h3>Furnaces</h3><small>Repair<br>&amp; replacement</small></div></a>
+      <a class="svc-card" href="#book"><img src="../img/p-carrier.webp" alt="A Carrier air handler in a garage"><div class="lab"><h3>Air quality</h3><small>Filters, humidifiers<br>&amp; thermostats</small></div></a>
+    </div>
+  </section>
+
+  <section class="brands">
+    <div class="eyebrow">Brands we install</div>
+    <p class="statement inview" data-split="word"><span class="r">Every major brand.</span> Usually Ruud, for its value, quiet running and easy-to-find parts.</p>
+    <div class="bwrap"><div class="btrack" id="btrack"><span>Ruud</span><span>Rheem</span><span>Carrier</span><span>Lennox</span><span>Trane</span><span>Bryant</span><span>American Standard</span><span>Goodman</span><span>York</span></div></div>
+  </section>
+
+  <section class="sec-head" id="jobs">
+    <div class="big"><span class="tl">Their own</span>Recent jobs<span class="br">Photos</span></div>
+    <div class="meta"><span class="k">04 Jobs</span><p>Real installs by the Giuliani crew, photographed on the job.</p><span class="k r">Before you call</span></div>
+  </section>
+  <section class="stack" id="stack">
+    <article class="panel"><div class="rail"><div class="fix"><div class="frame"><img class="pimg" src="../img/boilers.webp" alt="Two high-efficiency boilers installed side by side"><div class="shade"></div></div>
+      <div class="center"><img class="icon" src="../img/crest.png" alt=""><h3 data-split="char" class="inview">Twin boilers</h3><img class="chip" src="../img/p-boiler1.webp" alt="Close view of the new boiler piping"></div>
+      <div class="bottom"><div><span class="k">Job</span>Boiler replacement</div><div class="mid">High-efficiency, condensing</div><div><span class="k">By</span>Giuliani crew</div></div></div></div></article>
+    <article class="panel"><div class="rail"><div class="fix"><div class="frame"><img class="pimg" src="../img/condensers.webp" alt="Two new Bryant outdoor AC condensers on pads"><div class="shade"></div></div>
+      <div class="center"><img class="icon" src="../img/crest.png" alt=""><h3 data-split="char" class="inview">Two new AC units</h3><img class="chip" src="../img/p-ac-house.webp" alt="New AC unit beside a house"></div>
+      <div class="bottom"><div><span class="k">Job</span>Central AC</div><div class="mid">Bryant condensers</div><div><span class="k">By</span>Giuliani crew</div></div></div></div></article>
+    <article class="panel"><div class="rail"><div class="fix"><div class="frame"><img class="pimg" src="../img/split-house.webp" alt="A ductless mini-split outdoor unit on a white clapboard house"><div class="shade"></div></div>
+      <div class="center"><img class="icon" src="../img/crest.png" alt=""><h3 data-split="char" class="inview">Ductless cooling</h3><img class="chip" src="../img/jack-split.webp" alt="Jack working on the indoor wall unit"></div>
+      <div class="bottom"><div><span class="k">Job</span>Mini-split</div><div class="mid">Indoor wall unit + outdoor unit</div><div><span class="k">By</span>Giuliani crew</div></div></div></div></article>
+    <article class="panel"><div class="rail"><div class="fix"><div class="frame"><img class="pimg" src="../img/furnace-wide.webp" alt="A new furnace with clean sheet-metal work"><div class="shade"></div></div>
+      <div class="center"><img class="icon" src="../img/crest.png" alt=""><h3 data-split="char" class="inview">New furnace</h3><img class="chip" src="../img/p-furnace8.webp" alt="The finished furnace install"></div>
+      <div class="bottom"><div><span class="k">Job</span>Furnace replacement</div><div class="mid">Gas furnace + venting</div><div><span class="k">By</span>Giuliani crew</div></div></div></div></article>
+  </section>
+
+  <section class="sec-head reviews" id="reviews">
+    <div class="big"><span class="tl">5.0 on</span>Reviews<span class="br">Google</span></div>
+    <div class="meta"><span class="k">109 Reviews</span><p>What neighbors wrote after the job, in their own words.</p><span class="k r">5.0 stars</span></div>
+    <div class="rv">
+      <div><div class="lab">July 4th emergency</div><div class="q"><b>“The owner personally texted me back</b> within minutes.”</div><div class="who">Google review · Nov 1, 2026</div></div>
+      <img src="../img/jack-tall.webp" alt="Jack Giuliani at work">
+      <div><div class="lab">Furnace + AC replaced</div><div class="q"><b>“Quote was best of 3</b> that I received.”</div><div class="who">Tim W · Google · Nov 10, 2026</div></div>
+    </div>
+    <div class="feed">
+      <div class="fi"><div class="d">Sep 21, 2026</div><p>“I called Giuliani Air today for heating-system maintenance and they were able to come out the same day.”</p><div class="s">★★★★★</div></div>
+      <div class="fi"><div class="d">Jan 1, 2026</div><p>“Jack responded to my evening inquiry (no heat on a freezing day) immediately and came out first thing in the morning.”</p><div class="s">★★★★★</div></div>
+      <div class="fi"><div class="d">Jun 9, 2026</div><p>“I was expecting to hear that I needed a new system… but was assured by the techs that I just had a leak from one of my valves.”</p><div class="s">★★★★★</div></div>
+    </div>
+    <div class="feed-foot"><a class="btn ink" href="https://g.co/kgs/QT7fgsp" target="_blank" rel="noopener">Read all 109 on Google</a></div>
+  </section>
+
+  <section class="reel" id="reel">
+    <div class="pin">
+      <div class="media" id="reelMedia"><img src="../img/van-side.webp" alt="The Giuliani van, ready to roll"></div>
+      <div class="words"><div class="word" id="w1">Day</div><div class="word" id="w2">Night</div></div>
+      <div class="note">Call or text 24/7 · (203) 820-1776</div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="eyebrow">How a visit works</div>
+    <p class="statement inview" data-split="word"><span class="r">Three easy steps.</span> Repairs and maintenance are often done the same day.</p>
+    <div class="ptable">
+      <div class="pr"><div class="n">01</div><div><b>Ask for a free estimate</b><span>Call, text or book online and tell us what is going on.</span></div></div>
+      <div class="pr"><div class="n">02</div><div><b>We arrive on time</b><span>For bigger jobs Jack inspects and gives you a clear proposal in writing.</span></div></div>
+      <div class="pr"><div class="n">03</div><div><b>Fixed, tested, tidy</b><span>We test everything and leave your home clean and comfortable.</span></div></div>
+    </div>
+    <a class="btn red" href="#book">Book online</a>
+  </section>
+
+  <section class="team" id="jack">
+    <div class="pin">
+      <img class="fl" style="left:8%;top:14%;width:150px;height:190px" data-v="-.35" src="../img/van-3.webp" alt="">
+      <img class="fl" style="left:15%;top:62%;width:124px;height:157px" data-v=".25" src="../img/p-furnace7.webp" alt="">
+      <img class="fl" style="right:9%;top:18%;width:124px;height:157px" data-v=".3" src="../img/jack-boiler.webp" alt="">
+      <img class="fl" style="right:14%;top:60%;width:150px;height:190px" data-v="-.25" src="../img/van-5.webp" alt="">
+      <div class="por"><img src="../img/jack-vent.webp" alt="Jack Giuliani cleaning an outdoor AC unit"><div class="tag">Jack Giuliani · Owner</div></div>
+      <div class="tline inview" data-split="word">Your comfort,<br>our mission</div>
+      <div class="blk" id="blk1" style="left:0;top:0;width:34vw;height:18vh"></div>
+      <div class="blk" id="blk2" style="right:0;top:0;width:26vw;height:14vh"></div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="eyebrow">Book online</div>
+    <p class="statement inview" data-split="word"><span class="r">Pick a time that suits you.</span> Jack will confirm by text.</p>
+    <form class="bform" onsubmit="event.preventDefault();document.getElementById('bnote').textContent='Demo only: nothing was sent. In the finished site this opens the 5-step booking page.';">
+      <div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel"></div>
+      <div class="full"><label for="h">What do you need?</label><select id="h"><option>Repair</option><option>Maintenance</option><option>New system</option><option>Something else</option></select></div>
+      <div class="full"><label for="t">Town</label><input id="t" autocomplete="address-level2"></div>
+      <div class="row"><button class="btn red" style="border:0;cursor:pointer">Request a visit</button><a class="btn ink" href="sms:+12038201776">Text instead</a></div>
+    </form>
+    <div class="demo-note" id="bnote">Design preview: this form does not send yet.</div>
+  </section>
+
+  <section class="ftitle"><div class="big"><span class="tl">Greenwich</span>Giuliani<span class="br">24/7</span></div></section>
+  <div class="fstrip" id="fstrip"><img src="../img/van-garage.webp" alt=""><img src="../img/jack-wall.webp" alt=""><img src="../img/p-boiler5.webp" alt=""><img src="../img/split-house2.webp" alt=""><img src="../img/airhandler.webp" alt=""><img src="../img/van-1.webp" alt=""><img src="../img/humidifier.webp" alt=""></div>
+  <footer class="foot">
+    <div><div class="lbl">Get in touch</div><a href="tel:+12038201776">(203) 820-1776 · call or text</a><a href="mailto:office@giulianihvac.com">office@giulianihvac.com</a><p>19 Edgewood Dr, Greenwich, CT 06831</p></div>
+    <div><div class="lbl">Navigation</div><a href="#services">Services</a><a href="#jobs">Recent jobs</a><a href="#reviews">Reviews</a><a href="#book">Book online</a></div>
+    <div><div class="lbl">Towns we serve</div><p>Greenwich · Old Greenwich · Cos Cob · Stamford · North Stamford · Darien · Norwalk</p><p>Rye · Rye Brook · Port Chester · Purchase · Armonk · Mamaroneck · Scarsdale</p></div>
+  </footer>
+  <div class="fine">© 2026 Giuliani Air Conditioning &amp; Heating, Inc. · CT License WC-36932-H23<br>Design preview A by Starwell (layout from the Gen Studio template). Not the live site.</div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+function springEase(duration, bounce){
+  const z = 1 - bounce, w = Math.log(1000) / (Math.max(z,.05) * duration), wd = w * Math.sqrt(Math.max(1 - z*z, 1e-6));
+  const pts = []; for (let i = 0; i <= 40; i++){ const t = duration * i / 40;
+    const v = z < 1 ? 1 - Math.exp(-z*w*t) * (Math.cos(wd*t) + (z*w/wd) * Math.sin(wd*t)) : 1 - Math.exp(-w*t)*(1+w*t);
+    pts.push(+v.toFixed(4)); }
+  pts[40] = 1; return 'linear(' + pts.join(',') + ')';
+}
+const EASE_TITLES = 'cubic-bezier(.94,0,.56,1)';
+const D = 250;
+
+document.querySelectorAll('[data-split]').forEach(el => {
+  const mode = el.dataset.split;
+  const walk = node => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3){
+        const frag = document.createDocumentFragment();
+        const parts = mode === 'char' ? [...n.textContent] : n.textContent.split(/(\s+)/);
+        parts.forEach(p => { if (/^\s+$/.test(p) || p === ''){ frag.appendChild(document.createTextNode(p)); return; }
+          const s = document.createElement('span'); s.className = 'tok'; s.textContent = p; s.style.opacity = .001; frag.appendChild(s); });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+  };
+  walk(el);
+});
+function appearTokens(el, {y = 10, stagger = .075, duration = .4, bounce = 0, startDelay = 0} = {}){
+  const ease = springEase(duration * 1.6, bounce);
+  el.querySelectorAll('.tok').forEach((t, i) => t.animate(
+    [{opacity:.001, transform:`translateY(${y}px)`},{opacity:1, transform:'none'}],
+    {duration: duration * 1600, delay: (startDelay + i * stagger) * 1000, easing: ease, fill:'both'}));
+}
+
+/* intro: curtains lift, kicker rises, H1 words appear, CTAs arrive (runs for everyone, incl. Reduce Motion) */
+const mobile = matchMedia('(max-width:809px)').matches;
+const sub = document.getElementById('sub');
+sub.animate([{transform:`translateY(${mobile ? 160 : 330}px)`},{transform:'translateY(0)'}], {duration:1600, delay:D, easing:EASE_TITLES, fill:'both'});
+appearTokens(sub, {y:50, stagger:.03, duration:.6, bounce:.2, startDelay:.1 + D/1000});
+if (!mobile) document.querySelector('.h1wrap').animate([{transform:'translateY(60px)'},{transform:'none'}], {duration:500, delay:1200 + D, easing:springEase(.5,.2), fill:'both'});
+appearTokens(document.getElementById('h1'), {y:10, stagger:.075, duration:.25, bounce:.2, startDelay:(mobile ? 1.06 : 1.18) + D/1000});
+document.getElementById('conent').animate([{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}], {duration:640, delay:1500 + D, easing:springEase(.64,.2), fill:'both'});
+const lift = -(innerHeight + 600);
+document.getElementById('curtL').animate([{transform:'none'},{transform:`translateY(${lift}px)`}], {duration:1200, delay:1100 + D, easing:springEase(1.2,.2), fill:'both'});
+document.getElementById('curtR').animate([{transform:'none'},{transform:`translateY(${lift}px)`}], {duration:1500, delay:1100 + D, easing:springEase(1.5,.2), fill:'both'});
+document.querySelectorAll('.ticker').forEach((t, i) => t.animate([{transform:'translateY(1420px)'},{transform:'none'}], {duration:1400 + i*50, delay:1100 + D, easing:springEase(1.4,.2), fill:'both'}));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ io.unobserve(e.target);
+  const ch = e.target.dataset.split === 'char'; appearTokens(e.target, {y:10, stagger: ch ? .04 : .075, duration:.4, bounce:0}); } }), {threshold:0});
+document.querySelectorAll('.inview').forEach(el => io.observe(el));
+
+const nav = document.getElementById('nav');
+document.getElementById('ham').addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+let lenis = null;
+try { if (!mobile) lenis = new Lenis({ lerp: .1 }); } catch(e) {}
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault();
+  if (lenis) lenis.scrollTo(t); else t.scrollIntoView({behavior:'smooth'});
+}));
+
+const photo = document.getElementById('heroPhoto');
+const heroContent = document.querySelector('.hero-content');
+const tickers = [...document.querySelectorAll('.ticker')].map(el => {
+  const tr = el.querySelector('.track'); tr.innerHTML += tr.innerHTML;
+  return {el, tr, speed: +el.dataset.speed, cycle: (mobile ? 472 : +el.dataset.cycle / 1), phase: +el.dataset.phase || 0};
+});
+tickers.forEach(k => { if (mobile) k.cycle = 4 * 472; });
+const panels = [...document.querySelectorAll('.panel')];
+const reel = document.getElementById('reel'), media = document.getElementById('reelMedia');
+const w1 = document.getElementById('w1'), w2 = document.getElementById('w2');
+const slowCol = document.getElementById('slowCol');
+const team = document.getElementById('jack'), fls = [...team.querySelectorAll('.fl')];
+const blk1 = document.getElementById('blk1'), blk2 = document.getElementById('blk2');
+const btrack = document.getElementById('btrack'), fstrip = document.getElementById('fstrip');
+const docTop = el => { let y = 0; while (el){ y += el.offsetTop; el = el.offsetParent; } return y; };
+let tops = {};
+const measure = () => { tops = {reel: docTop(reel), team: docTop(team), slow: docTop(slowCol)}; };
+measure(); addEventListener('resize', measure); addEventListener('load', measure);
+let heroVisible = true;
+new IntersectionObserver(es => es.forEach(e => heroVisible = e.isIntersecting), {threshold:0}).observe(document.getElementById('top'));
+const t0 = performance.now(); let lastTick = 0;
+function frame(now){
+  if (lenis) lenis.raf(now);
+  const sy = window.scrollY, vh = innerHeight;
+  if (sy < vh * 1.2){
+    photo.style.transform = `translateY(${sy * .07}px)`;
+    heroContent.style.transform = `translateY(${sy * .05}px)`;
+  }
+  // tickers: time-based, stepped at ~30fps, only while the hero is on screen
+  if (heroVisible && now - lastTick > 33){
+    lastTick = now; const t = (now - t0) / 1000;
+    tickers.forEach(k => { let y = (k.phase + k.speed * t) % k.cycle; if (y > 0) y -= k.cycle; k.tr.style.transform = `translateY(${y}px)`; });
+  }
+  if (!mobile){ const p = sy + vh - tops.slow; if (p > -vh && p < vh * 4) slowCol.style.transform = `translateY(${-p * .12}px)`; }
+  panels.forEach(p => {
+    const r = p.getBoundingClientRect(); if (r.top > vh || r.bottom < -vh) return;
+    const prog = Math.min(1, Math.max(0, 1 - r.top / vh));
+    p.querySelector('.pimg').style.transform = `translateY(${-260 * (1 - prog) * (vh/900)}px)`;
+  });
+  { const span = mobile ? 1400 : 1800, sw = mobile ? 70 : 340;
+    const p = Math.min(1, Math.max(0, (sy - tops.reel - 225) / span));
+    media.style.transform = `scale(${.3 + .7 * p})`;
+    w1.style.transform = `translateX(${-sw * (1 - p)}px)`;
+    w2.style.transform = `translateX(${sw * (1 - p)}px)`; }
+  { const p = Math.min(1, Math.max(0, (sy - tops.team) / (team.offsetHeight - vh)));
+    fls.forEach(f => f.style.transform = `translateY(${(+f.dataset.v) * (p - .5) * vh}px)`);
+    blk1.style.transform = `translateY(${(1.2 - p * 2.6) * vh}px)`;
+    blk2.style.transform = `translateY(${(1.6 - p * 2.8) * vh}px)`; }
+  { const r = btrack.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) btrack.style.transform = `translateX(${(r.top - vh) * .35}px)`; }
+  { const r = fstrip.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) fstrip.style.transform = `translateX(${(r.top - vh) * .3}px)`; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

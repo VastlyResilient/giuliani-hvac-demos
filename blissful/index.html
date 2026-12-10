@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Heating & Air Conditioning in Greenwich, CT · design preview B</title>
+<!-- Design preview B for Giuliani Air Conditioning & Heating, rebuilt from the Blissful Framer template's layout, type and motion (library ref framer21-blissful). Company photos are their own; facts from research.md (2026-12-08). -->
+<link rel="icon" href="../img/crest.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf3e9; --ink:#0c0c0c; --sand-1:#f2ebe3; --sand-2:#eee7dd; --line:#e1dbd2; --muted:#88867f;
+  --red:#d9322b; --blue:#3f74b5;
+  --serif:"Crimson Text","Times New Roman",serif; --sans:"Inter",system-ui,sans-serif;
+  --ease-appear:cubic-bezier(.6,0,.4,1); --sec-gap:160px; --pad:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--cream)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.4;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2{font-family:var(--serif);font-weight:400}
+.h2{font-family:var(--serif);font-size:80px;line-height:80px;letter-spacing:-.03em;font-weight:400}
+
+.roll{position:relative;display:inline-flex;overflow:hidden;vertical-align:top}
+.roll>span{display:block;white-space:nowrap;transform-origin:50% 50%;transition:transform .6s var(--ease-appear)}
+.roll>span+span{position:absolute;left:0;top:0;transform:translateY(calc(100% + 16px)) skewY(16deg)}
+a:hover .roll>span:first-child{transform:translateY(calc(-100% - 16px)) skewY(16deg)}
+a:hover .roll>span+span{transform:none}
+
+/* ---------- nav (frosted cream bar; Call + Book always reachable) ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;opacity:0;transform:translateY(-40px)}
+.nav.in{opacity:1;transform:none;transition:opacity 1.5s cubic-bezier(.44,0,.11,1),transform 1.5s cubic-bezier(.44,0,.11,1)}
+.nav-bar{height:55px;background:rgba(250,243,233,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:12px var(--pad) 0;display:flex;justify-content:space-between;align-items:flex-start;overflow:hidden;transition:height .45s cubic-bezier(.3,1.25,.5,1)}
+.nav-bar a{transition:opacity .6s var(--ease-appear);line-height:22.4px;font-size:16px}
+.brand{display:flex;align-items:center;height:30px}
+.brand img{height:30px;width:auto}
+.nav-right{display:flex;gap:32px;align-items:center;height:30px}
+.nav-links{display:flex;gap:32px}
+.nav-links a:hover{opacity:.6}
+.nav-call{font-weight:500}
+.nav-book{background:var(--ink);color:var(--cream);border-radius:8px;padding:4px 12px}
+.burger{display:none}
+
+/* ---------- hero ---------- */
+.hero{height:100vh;padding:55px 16px 16px;position:relative;overflow:clip;display:flex}
+.hero-stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center}
+.hero-card{position:relative;width:20%;height:20%;border-radius:12px;overflow:hidden;opacity:0;will-change:transform;
+  transition:opacity .8s cubic-bezier(.44,0,0,1),width 2s cubic-bezier(.8,0,.17,1) .2s,height 2s cubic-bezier(.8,0,.17,1) .2s}
+.hero-card.appear{opacity:1}
+.hero-card.grow{width:100%;height:100%}
+.hero-card picture{display:block;width:100%;height:100%}
+.hero-card img{object-position:50% 62%}
+.hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(12,12,12,0) 35%,rgba(12,12,12,.55) 100%)}
+.hero-content{position:absolute;inset:0;padding:48px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;pointer-events:none;z-index:2}
+.hero-content>*{pointer-events:auto}
+.kicker{font-size:14px;line-height:18px;text-transform:uppercase;letter-spacing:.02em;color:var(--cream);margin-bottom:18px;font-weight:500}
+.hero h1{width:600px;font-size:112px;line-height:.8em;letter-spacing:-.04em;color:var(--cream)}
+.hero h1 em{font-style:italic}
+.w{display:inline-block;opacity:0;filter:blur(2px);transform:translateY(6px)}
+.w.in{opacity:1;filter:blur(0);transform:none;transition:opacity 1s cubic-bezier(.44,0,.56,1),filter 1s cubic-bezier(.44,0,.56,1),transform 1s cubic-bezier(.44,0,.56,1)}
+.hero-act{display:flex;flex-direction:column;align-items:flex-end;gap:14px;opacity:0;transform:translateY(10px)}
+.hero-act.in{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.44,0,.56,1),transform 1s cubic-bezier(.44,0,.56,1)}
+.rating{color:var(--cream);font-size:15px;line-height:20px}
+.rating b{color:#ffc83d;letter-spacing:1px;font-weight:400}
+.btns{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--cream);color:var(--ink);font-size:16px;line-height:22.4px;transition:background-color .6s var(--ease-appear)}
+.btn:hover{background:var(--line)}
+.btn.dark{background:var(--ink);color:var(--cream)}
+.btn.dark:hover{background:#1d1c1b}
+.btn svg{width:16px;height:16px}
+
+[data-r]{opacity:0;transform:translateY(24px)}
+[data-r="dim"]{opacity:.1}
+[data-r].in{opacity:1;transform:none;transition:opacity .8s var(--ease-appear),transform .8s var(--ease-appear)}
+
+section{padding:0 var(--pad)}
+.sec{margin-top:var(--sec-gap)}
+
+.about{display:flex;justify-content:center}
+.about-in{max-width:1440px;flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 16px}
+.about-in h2{font-size:80px;line-height:80px;letter-spacing:-.03em}
+.chip{width:90px;height:60px;border-radius:8px;overflow:hidden}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;height:64px}
+.sec-head .h2{line-height:64px}
+.ul{display:inline-flex;align-items:center;gap:8px;padding-bottom:4px;border-bottom:1.5px solid var(--ink);font-size:16px;font-weight:500;line-height:19.2px;text-transform:uppercase;letter-spacing:-.01em}
+.ul svg{width:14px;height:14px}
+
+.work{margin-top:64px}
+.row{display:flex;gap:32px;padding:32px 0;box-shadow:0 2px 0 var(--line)}
+.row-text{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.eyebrow,.date{font-size:18px;line-height:21.6px;text-transform:uppercase;color:#000;letter-spacing:0}
+.row h3{font-size:52px;line-height:57.2px;letter-spacing:-.03em;font-weight:400;margin-bottom:24px}
+.row .date{color:var(--muted)}
+.row-img{width:440px;height:294px;border-radius:24px;overflow:hidden;flex:none}
+
+.me{display:flex;gap:64px;height:620px}
+.me-text{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.me-text p{font-size:24px;line-height:33.6px;letter-spacing:-.01em;max-width:899px;margin-bottom:24px}
+.me-photo{width:413px;height:620px;border-radius:24px;overflow:hidden;flex:none}
+.facts{display:flex;gap:40px;margin-bottom:32px}
+.facts div{font-family:var(--serif);font-size:44px;line-height:44px;letter-spacing:-.02em}
+.facts small{display:block;font-family:var(--sans);font-size:14px;line-height:18px;color:var(--muted);margin-top:8px;letter-spacing:0}
+
+.rhead{display:flex;justify-content:space-between;align-items:flex-end}
+.rsum{font-size:16px;line-height:22px;text-align:right}
+.rsum b{color:#e0a400;letter-spacing:1px;font-weight:400;font-size:18px}
+.reviews{display:flex;gap:40px;margin-top:64px}
+.review{width:432px;display:flex;flex-direction:column;gap:24px}
+.review p{font-size:16px;line-height:22.4px}
+.review .src{font-size:14px;color:var(--muted)}
+.cite{width:17px;height:14px}
+
+.stack{display:flex;flex-direction:column;gap:64px;position:relative;z-index:0}
+.photo{position:sticky;top:64px;height:85vh;border-radius:24px;overflow:hidden;z-index:1;transform:scale(1.1);will-change:transform}
+.photo .cap{position:absolute;left:32px;bottom:28px;color:var(--cream);font-family:var(--serif);font-size:40px;line-height:40px;letter-spacing:-.02em;z-index:2}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.45))}
+
+.pricing-head{padding-top:32px;height:96px}
+.cards{display:flex;gap:24px;margin-top:64px}
+.card{flex:1;background:var(--sand-1);border-radius:16px;padding:16px 32px 28px}
+.card h5{font-size:36px;line-height:43.2px;font-weight:600;letter-spacing:-.01em;padding:16px 0 0;height:118px}
+.card .desc{font-size:16px;line-height:22.4px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.card .price{font-family:var(--sans);font-size:22px;line-height:43.2px;font-weight:600;letter-spacing:-.01em;padding:15px 0 16px;color:var(--muted)}
+.cta{display:flex;justify-content:center;align-items:center;gap:12px;height:47px;border-radius:8px;background:var(--ink);color:var(--cream);font-size:16px;margin-bottom:16px;transition:background-color .6s var(--ease-appear),gap .6s var(--ease-appear)}
+.cta:hover{background:#1d1c1b;gap:16px}
+.card .li{padding:15px 0 16px;border-top:1px solid var(--line)}
+.card ul{list-style:none;padding-top:19px;border-top:1px solid var(--line)}
+.card ul li{font-size:16px;line-height:22.4px;font-weight:600;margin-bottom:4px}
+.card ul li+li{font-weight:400}
+.pnote{margin-top:20px;font-size:14px;color:var(--muted)}
+
+.bookwrap{display:flex;gap:64px;margin-top:64px}
+.bookform{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bookform label{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+.bookform input,.bookform select{width:100%;height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);padding:0 16px;font:400 16px var(--sans);color:var(--ink);-webkit-appearance:none;appearance:none}
+.bookform .full{grid-column:1/-1}
+.bookform button{grid-column:1/-1;height:52px;border:0;border-radius:8px;background:var(--ink);color:var(--cream);font:500 16px var(--sans);cursor:pointer}
+.bookinfo{width:440px}
+.bookinfo h3{font-family:var(--serif);font-size:40px;line-height:44px;font-weight:400;margin-bottom:24px}
+.bookinfo a,.bookinfo p{display:flex;gap:12px;padding:14px 0;border-top:1.5px solid var(--line);font-size:18px}
+.demo-note{grid-column:1/-1;font-size:14px;color:var(--muted)}
+
+.faq{margin-top:56px}
+.q{border-bottom:1.5px solid var(--line);transition:background-color .4s var(--ease-appear)}
+.q button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;padding:24px 8px;font-size:24px;line-height:33.6px;box-sizing:border-box}
+.q .plus{width:16px;height:16px;transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
+.q .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,1.1,.5,1)}
+.q .ans>div{overflow:hidden;padding:0 8px;font-size:16px;line-height:22.4px;max-width:1033px}
+.q.open{background:var(--sand-1);border-radius:12px}
+.q.open .ans{grid-template-rows:1fr}
+.q.open .ans>div{padding-bottom:24px}
+.q.open .plus{transform:rotate(45deg)}
+
+footer{margin-top:72px;background:var(--sand-1);padding:64px var(--pad) 24px}
+.f-top{display:flex;gap:32px}
+.f-top h2{font-size:60px;line-height:60px;letter-spacing:-.03em;width:440px;margin-bottom:32px}
+.f-cols{flex:1;display:flex;justify-content:space-between}
+.f-col{width:220px;display:flex;flex-direction:column;gap:8px}
+.f-col .hd{font-size:14px;line-height:19.6px;color:var(--muted);margin-bottom:8px}
+.f-bot{display:flex;justify-content:space-between;gap:16px;margin-top:64px;font-size:14px;color:var(--muted)}
+
+@media (max-width:809.98px){
+  :root{--sec-gap:64px;--pad:16px}
+  .nav-bar{height:56px;padding:4px 16px;align-items:flex-start;flex-direction:column}
+  .nav-top{display:flex;width:100%;justify-content:space-between;align-items:center;height:48px}
+  .nav-right{flex-direction:column;align-items:center;width:100%;gap:0;padding-top:12px;height:auto}
+  .nav-links{flex-direction:column;align-items:center;gap:0}
+  .nav-right a{font-size:20px;line-height:56px}
+  .nav-book{line-height:40px!important;padding:2px 18px;margin-top:8px}
+  .burger{display:flex;width:48px;height:48px;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;position:relative}
+  .burger i{position:absolute;width:20px;height:1.5px;background:var(--ink);transition:transform .4s cubic-bezier(.3,1.25,.5,1)}
+  .burger i:first-child{transform:translateY(-3.5px)}.burger i:last-child{transform:translateY(3.5px)}
+  .nav.open .burger i:first-child{transform:rotate(45deg)}.nav.open .burger i:last-child{transform:rotate(-45deg)}
+  .nav.open .nav-bar{height:420px}
+  .brand img{height:26px}
+  .hero-content{padding:24px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:22px}
+  .hero h1{font-size:60px;width:100%}
+  .kicker{font-size:12px;margin-bottom:12px}
+  .hero-act{align-items:flex-start}
+  .about-in{gap:0 4px}
+  .about-in h2{font-size:40px;line-height:40px}
+  .chip{width:33px;height:22px;border-radius:4px}
+  .h2,.sec-head .h2{font-size:40px;line-height:40px}
+  .sec-head{height:auto}
+  .ul{font-size:10px;line-height:12px;gap:4px;border-bottom-width:1px}
+  .ul svg{width:9px;height:9px}
+  .sec-head .ul{margin-bottom:6px}
+  .work{margin-top:16px}
+  .row{flex-direction:column;gap:24px 16px;padding:24px 0;box-shadow:0 1px 0 var(--line)}
+  .row h3{font-size:28px;line-height:30.8px;margin-bottom:7px}
+  .eyebrow,.date{font-size:12px;line-height:14.4px}
+  .row-img{width:100%;height:auto;aspect-ratio:358/239.2}
+  .row-text{gap:8px}
+  .me{flex-direction:column-reverse;height:auto;gap:24px}
+  .me-photo{width:100%;height:auto;aspect-ratio:.69}
+  .me-text{gap:24px}.me-text p{font-size:20px;line-height:28px}
+  .facts{gap:24px}.facts div{font-size:32px;line-height:32px}
+  .rhead{flex-direction:column;align-items:flex-start;gap:10px}.rsum{text-align:left}
+  .reviews{flex-direction:column;margin-top:24px;gap:32px}.review{width:100%}
+  .photo .cap{font-size:26px;line-height:28px;left:20px;bottom:20px}
+  .cards{flex-direction:column;margin-top:24px}
+  .card{padding:16px 24px 28px}
+  .card h5{font-size:24px;line-height:28.8px;height:auto;padding-bottom:12px}
+  .bookwrap{flex-direction:column;gap:40px;margin-top:24px}
+  .bookform{grid-template-columns:1fr}.bookinfo{width:100%}
+  .q button{font-size:18px;line-height:25px;padding:20px 4px}
+  .f-top{flex-direction:column}.f-top h2{font-size:40px;line-height:40px;width:auto;text-align:center}
+  .f-top>div:first-child{text-align:center}
+  .f-cols{flex-direction:column;gap:28px;text-align:center}.f-col{width:auto}
+  .f-bot{flex-direction:column;text-align:center;padding-bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-bar">
+    <div class="nav-top">
+      <a class="brand" href="#top"><img src="../img/logo-wide.png" alt="Giuliani Air Conditioning & Heating"></a>
+      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+    </div>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#work"><span class="roll"><span>Our work</span><span>Our work</span></span></a>
+        <a href="#me"><span class="roll"><span>About Jack</span><span>About Jack</span></span></a>
+        <a href="#test"><span class="roll"><span>Reviews</span><span>Reviews</span></span></a>
+        <a href="#pricing"><span class="roll"><span>Prices</span><span>Prices</span></span></a>
+      </nav>
+      <a class="nav-call" href="tel:+12038201776">(203) 820-1776</a>
+      <a class="nav-book" href="#book">Book online</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero" id="top">
+  <div class="hero-stage">
+    <div class="hero-card" id="heroCard"><picture><source media="(max-width:809.98px)" srcset="../img/van-colonial.webp"><img src="../img/van-side.webp" alt="The Giuliani Air Conditioning & Heating van parked in a Greenwich driveway"></picture></div>
+    <div class="hero-content">
+      <div>
+        <div class="kicker w" id="kick">Heating &amp; air conditioning · Greenwich, CT</div>
+        <h1 id="heroTitle"><span class="w">Comfy</span> <span class="w">all</span> <em class="w">year,</em> <span class="w">right</span> <span class="w">at</span> <span class="w">home.</span></h1>
+      </div>
+      <div class="hero-act" id="heroAct">
+        <a class="rating" href="#test"><b>★★★★★</b> 5.0 on Google · 109 reviews</a>
+        <div class="btns">
+          <a class="btn" href="tel:+12038201776"><span class="roll"><span>Call (203) 820-1776</span><span>Call (203) 820-1776</span></span></a>
+          <a class="btn dark" href="#book"><span class="roll"><span>Book online</span><span>Book online</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="about sec">
+  <div class="about-in">
+    <h2 data-r>Where</h2><h2 data-r>chilly</h2><h2 data-r>houses</h2><h2 data-r>turn</h2>
+    <div class="chip" data-r><img src="../img/p-boiler6.webp" alt=""></div>
+    <h2 data-r>cozy</h2><h2 data-r>again.</h2><h2 data-r>A</h2><h2 data-r>family</h2><h2 data-r>crew</h2>
+    <div class="chip" data-r><img style="object-position:50% 30%" src="../img/van-magnolia.webp" alt=""></div>
+    <h2 data-r>from</h2><h2 data-r>Greenwich</h2><h2 data-r>that</h2><h2 data-r>answers</h2><h2 data-r>day</h2><h2 data-r>or</h2><h2 data-r>night</h2>
+    <div class="chip" data-r><img style="object-position:50% 20%" src="../img/jack-unit.webp" alt=""></div>
+    <h2 data-r>and</h2><h2 data-r>treats</h2><h2 data-r>your</h2><h2 data-r>home</h2><h2 data-r>like</h2><h2 data-r>a</h2><h2 data-r>neighbor’s.</h2>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="sec-head"><h2 class="h2" data-r>Recent work</h2><a class="ul" href="#book" data-r><span class="roll"><span>Book a visit</span><span>Book a visit</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+  <div class="work">
+    <a class="row" href="#book" data-r="dim"><div class="row-text"><div class="eyebrow">Boiler replacement</div><div><h3>Twin high-efficiency boilers</h3><div class="date">Repair &amp; replacement · gas &amp; propane</div></div></div><div class="row-img"><img src="../img/boilers.webp" alt="Two new high-efficiency boilers installed side by side"></div></a>
+    <a class="row" href="#book" data-r="dim"><div class="row-text"><div class="eyebrow">Air conditioning</div><div><h3>Two new Bryant condensers</h3><div class="date">Repair, replace &amp; service</div></div></div><div class="row-img"><img src="../img/condensers.webp" alt="Two new Bryant AC condensers on pads"></div></a>
+    <a class="row" href="#book" data-r="dim"><div class="row-text"><div class="eyebrow">Ductless cooling</div><div><h3>A mini-split for a clapboard house</h3><div class="date">Indoor wall unit + outdoor unit</div></div></div><div class="row-img"><img style="object-position:50% 70%" src="../img/split-house.webp" alt="A ductless outdoor unit beside a white clapboard house"></div></a>
+    <a class="row" href="#book" data-r="dim"><div class="row-text"><div class="eyebrow">Furnace replacement</div><div><h3>A clean new furnace install</h3><div class="date">Gas &amp; electric furnaces</div></div></div><div class="row-img"><img src="../img/furnace-wide.webp" alt="A new furnace with neat sheet-metal work"></div></a>
+  </div>
+</section>
+
+<section class="sec" id="me">
+  <div class="me">
+    <div class="me-text">
+      <h2 class="h2" data-r>Behind the van</h2>
+      <div data-r>
+        <div class="facts"><div>5.0<small>on Google, 109 reviews</small></div><div>24/7<small>call or text</small></div><div>2nd<small>generation contractor</small></div></div>
+        <p>Jack Giuliani grew up in a family of local contractors and lives in Greenwich. From your first text to the final test, you deal directly with Jack and his family, who look after gas, propane and electric systems.</p>
+        <a class="ul" href="tel:+12038201776"><span class="roll"><span>Call Jack</span><span>Call Jack</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+      </div>
+    </div>
+    <div class="me-photo" data-r><img style="object-position:50% 30%" src="../img/jack-tall.webp" alt="Jack Giuliani at work"></div>
+  </div>
+</section>
+
+<section class="sec" id="test">
+  <div class="rhead"><h2 class="h2" data-r>Happy neighbors</h2><div class="rsum" data-r><b>★★★★★</b><br>5.0 on Google from 109 reviews</div></div>
+  <div class="reviews">
+    <div class="review" data-r><svg class="cite" viewBox="0 0 17 14" fill="currentColor"><path d="M0 14V8.4C0 3.6 2.4.8 7 0l.6 1.6C5 2.4 3.8 4 3.6 6.4H7V14H0Zm9.4 0V8.4C9.4 3.6 11.8.8 16.4 0l.6 1.6c-2.6.8-3.8 2.4-4 4.8h3.4V14H9.4Z"/></svg><p>“Had to replace both furnace and AC units. Sent out a technician over very quickly to look at system and provide estimate. Quote was best of 3 that I received. Service was done on the date promised and was done quickly and neatly.”</p><div class="src">Tim W · Google · Nov 10, 2026</div></div>
+    <div class="review" data-r><svg class="cite" viewBox="0 0 17 14" fill="currentColor"><path d="M0 14V8.4C0 3.6 2.4.8 7 0l.6 1.6C5 2.4 3.8 4 3.6 6.4H7V14H0Zm9.4 0V8.4C9.4 3.6 11.8.8 16.4 0l.6 1.6c-2.6.8-3.8 2.4-4 4.8h3.4V14H9.4Z"/></svg><p>“Jack responded to my evening inquiry (no heat on a freezing day) immediately and came out first thing in the morning. He and Leonard were thorough, professional, straightforward and clear.”</p><div class="src">Google · Jan 1, 2026</div></div>
+    <div class="review" data-r><svg class="cite" viewBox="0 0 17 14" fill="currentColor"><path d="M0 14V8.4C0 3.6 2.4.8 7 0l.6 1.6C5 2.4 3.8 4 3.6 6.4H7V14H0Zm9.4 0V8.4C9.4 3.6 11.8.8 16.4 0l.6 1.6c-2.6.8-3.8 2.4-4 4.8h3.4V14H9.4Z"/></svg><p>“I was expecting to hear that I needed a new system as it is over 30 years old, but was assured by the techs that I just had a leak from one of my valves.”</p><div class="src">Google · Jun 9, 2026</div></div>
+  </div>
+</section>
+
+<section class="stack sec" id="stack">
+  <div class="photo" data-endy="0"><img src="../img/van-garage.webp" alt="The Giuliani van outside a home"><div class="cap">On the way, day or night.</div></div>
+  <div class="photo" data-endy="24"><img style="object-position:50% 35%" src="../img/jack-wall.webp" alt="Jack servicing an indoor ductless unit"><div class="cap">Careful in your home.</div></div>
+  <div class="photo" data-endy="48"><img src="../img/boiler-room.webp" alt="A finished boiler and water heater install"><div class="cap">Left clean and tested.</div></div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="sec-head pricing-head"><h2 class="h2" data-r>Prices</h2><a class="ul" href="#book" data-r><span class="roll"><span>Free estimate</span><span>Free estimate</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+  <div class="cards">
+    <div class="card" data-r><h5>Repair visit</h5><p class="desc">When something stops working. Often fixed the same day.</p><div class="price">Range coming from Jack</div><a class="cta" href="#book">Book a repair →</a><div class="li">Call or text 24/7</div><div class="li">Technician, not a sales rep</div><ul><li>✓&nbsp; Clear options before work starts</li><li>✓&nbsp; Boilers, furnaces, AC</li><li>✓&nbsp; Gas, propane and electric</li><li>✓&nbsp; Tested before we leave</li></ul></div>
+    <div class="card" data-r><h5>Heating replacement</h5><p class="desc">A new furnace or boiler, sized for your home.</p><div class="price">Range coming from Jack</div><a class="cta" href="#book">Get a free estimate →</a><div class="li">Site visit and inspection</div><div class="li">Written proposal</div><ul><li>✓&nbsp; All major brands</li><li>✓&nbsp; Usually Ruud, for value</li><li>✓&nbsp; Old system removed</li><li>✓&nbsp; Workmanship guarantee</li></ul></div>
+    <div class="card" data-r><h5>New cooling</h5><p class="desc">Central AC or ductless mini-split.</p><div class="price">Range coming from Jack</div><a class="cta" href="#book">Get a free estimate →</a><div class="li">Site visit and inspection</div><div class="li">Written proposal</div><ul><li>✓&nbsp; Central AC and mini-splits</li><li>✓&nbsp; Jack on site at installs</li><li>✓&nbsp; Maintenance plan after</li><li>✓&nbsp; Workmanship guarantee</li></ul></div>
+  </div>
+  <p class="pnote">Price ranges and financing will appear here once Giuliani confirms them. Estimates are always free.</p>
+</section>
+
+<section class="sec" id="book">
+  <div class="sec-head"><h2 class="h2" data-r>Book a visit</h2></div>
+  <div class="bookwrap">
+    <form class="bookform" onsubmit="event.preventDefault();this.querySelector('.demo-note').textContent='Demo only: nothing was sent. In the finished site this opens the 5-step booking page.';" data-r>
+      <div><label for="n">Name</label><input id="n" autocomplete="name"></div>
+      <div><label for="p">Phone</label><input id="p" type="tel" autocomplete="tel"></div>
+      <div class="full"><label for="h">What do you need?</label><select id="h"><option>Repair</option><option>Maintenance</option><option>New system</option><option>Something else</option></select></div>
+      <div class="full"><label for="t">Town</label><input id="t" autocomplete="address-level2"></div>
+      <button>Request a visit →</button>
+      <div class="demo-note">Design preview: this form does not send yet.</div>
+    </form>
+    <div class="bookinfo" data-r>
+      <h3>Rather talk?</h3>
+      <a href="tel:+12038201776">Call (203) 820-1776</a>
+      <a href="sms:+12038201776">Text Jack, any hour</a>
+      <a href="mailto:office@giulianihvac.com">office@giulianihvac.com</a>
+      <p>19 Edgewood Dr, Greenwich, CT 06831</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sec-head"><h2 class="h2" data-r>FAQ</h2><a class="ul" href="sms:+12038201776" data-r><span class="roll"><span>Ask a question</span><span>Ask a question</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+  <div class="faq" id="faqList"></div>
+</section>
+</main>
+
+<footer>
+  <div class="f-top">
+    <div><h2>Your comfiest year starts here.</h2><a class="ul" href="#book"><span class="roll"><span>Book online</span><span>Book online</span></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+    <div class="f-cols">
+      <div class="f-col"><div class="hd">Menu</div><a href="#work">Our work</a><a href="#me">About Jack</a><a href="#test">Reviews</a><a href="#pricing">Prices</a><a href="#book">Book online</a></div>
+      <div class="f-col"><div class="hd">Contact</div><a href="tel:+12038201776">(203) 820-1776</a><a href="sms:+12038201776">Text us</a><a href="mailto:office@giulianihvac.com">office@giulianihvac.com</a><span>19 Edgewood Dr, Greenwich</span></div>
+      <div class="f-col"><div class="hd">Towns</div><span>Greenwich, Old Greenwich, Cos Cob, Stamford, North Stamford, Darien, Norwalk (CT)</span><span>Rye, Rye Brook, Port Chester, Purchase, Armonk, Mamaroneck, Scarsdale (NY)</span></div>
+    </div>
+  </div>
+  <div class="f-bot"><span>© 2026 Giuliani Air Conditioning &amp; Heating, Inc. · CT License WC-36932-H23</span><span>Design preview B by Starwell (layout from the Blissful template). Not the live site.</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const QA=[["Can I reach you at night or on a weekend?","Yes. Call or text (203) 820-1776 any time, day or night. Repairs and maintenance are often done the same day."],["Which towns do you serve?","Lower Fairfield County, CT (Greenwich, Old Greenwich, Cos Cob, Stamford, North Stamford, Darien, Norwalk) and lower Westchester County, NY (Rye, Rye Brook, Port Chester, Purchase, Armonk, Mamaroneck, Scarsdale)."],["Is the estimate free?","Yes. Ask online, call or text. For bigger jobs Jack inspects your system and gives you a clear proposal in writing."],["Which systems and brands do you work on?","Boilers, furnaces, central AC, mini-splits and air quality, for natural gas, propane and electric systems. Giuliani installs all major brands and usually recommends Ruud."]];
+const fl=document.getElementById('faqList');
+QA.forEach(([q,a])=>{const d=document.createElement('div');d.className='q';d.setAttribute('data-r','');d.innerHTML=`<button><span>${q}</span><svg class="plus" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5"><path d="M8 0v16M0 8h16"/></svg></button><div class="ans"><div>${a}</div></div>`;d.querySelector('button').onclick=()=>d.classList.toggle('open');fl.appendChild(d)});
+
+const mobile=matchMedia('(max-width:809.98px)').matches;
+let lenis=null;
+try{ if(window.Lenis && !mobile){ lenis=new Lenis({duration:.6}); (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now()); } }catch(e){}
+const nav=document.getElementById('nav');
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();nav.classList.remove('open');if(lenis)lenis.scrollTo(t,{offset:-60});else window.scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:'smooth'});}));
+
+const card=document.getElementById('heroCard');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  card.classList.add('appear');
+  setTimeout(()=>card.classList.add('grow'),300);
+  setTimeout(()=>nav.classList.add('in'),1000);
+  setTimeout(()=>document.getElementById('kick').classList.add('in'),1700);
+  document.querySelectorAll('#heroTitle .w').forEach((w,i)=>setTimeout(()=>w.classList.add('in'),1800+i*50));
+  setTimeout(()=>document.getElementById('heroAct').classList.add('in'),2050);
+}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+
+const photos=[...document.querySelectorAll('.photo')];
+function layoutTop(el){let y=0;let n=el;while(n){y+=n.offsetTop;n=n.offsetParent}return y}
+let pTops=[];function measure(){pTops=photos.map(p=>layoutTop(p));}
+measure(); addEventListener('resize',measure); addEventListener('load',measure);
+function frame(){
+  const y=window.scrollY, vh=innerHeight;
+  if(y<vh*1.2){const s=1+0.6*Math.min(1,Math.max(0,y/(document.documentElement.scrollHeight-vh)));card.style.transform=`scale(${s})`;}
+  photos.forEach((p,i)=>{
+    const h=p.offsetHeight, topInView=pTops[i]-y; const pr=Math.min(1,Math.max(0,(vh-topInView)/h));
+    const sc=1.1-0.1*pr, ty=(+p.dataset.endy)*pr;
+    p.style.transform=pr>=1?`translateY(${ty}px)`:`translateY(${ty}px) scale(${sc})`;
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+</script>
+</body>
+</html>

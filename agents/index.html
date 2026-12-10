@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Heating &amp; Air Conditioning in Greenwich, CT · Giuliani · design preview</title>
+<meta name="description" content="Family-owned heating and air conditioning in Greenwich, CT. Call or text (203) 820-1776 day or night, or book online.">
+<!-- Design preview for Giuliani Air Conditioning & Heating, rebuilt from the layout, type and motion of library reference framer21-agents.
+     Facts come from site/src (services.json, reviews.json, content.mjs). Images in ../img/cine/ are placeholders that get replaced in place. -->
+<link rel="icon" href="../img/crest.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/InterDisplay-Bold.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/InterDisplay-SemiBold.woff2" crossorigin>
+<link rel="preload" as="image" href="../img/cine/hero-wide.jpg" media="(min-width: 810px)">
+<link rel="preload" as="image" href="../img/cine/hero-tall-low.jpg" media="(max-width: 809.98px)">
+<style>
+@font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Inter Display"; src: url("fonts/InterDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* the reference's three roles, filled with Giuliani's colours */
+  --bg: #070a10;            /* near-black page, leaning to the van's ink navy */
+  --fg: #f6f1e8;            /* warm paper: all primary type, wordmark, lit rows */
+  --mute: #878a91;          /* unlit list rows */
+  --line: rgba(246,241,232,.12);
+  --ink: #14233f;           /* ink navy: film grade, Book label */
+  --red: #e2302a;           /* Call only */
+  --steel: #4f7fb5;         /* small marks */
+  --graphite: #3b3f46;      /* dark neutral: frames while images load */
+  --k: 1;                   /* reference text scale: desktop 1, tablet .7, phone .6 */
+  --bar: 54px;
+  --display: "Inter Display", "Inter", system-ui, sans-serif;
+  --text: "Inter", system-ui, sans-serif;
+  --small: max(12px, calc(18px * var(--k)));
+}
+@media (min-width: 810px) and (max-width: 1199.98px) { :root { --k: .7; } }
+@media (max-width: 809.98px) { :root { --k: .6; --bar: 48px; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { background: var(--bg); color: var(--fg); font-family: var(--display); font-weight: 600; text-transform: uppercase; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+.nw { white-space: nowrap; }
+
+/* ---------- icons: the shared sprite (../img/icons.svg), one line weight, always the colour of the words beside them ---------- */
+.ic { width: 1.15em; height: 1.15em; flex: none; vertical-align: -.2em; }
+.ic-lg { --ic-w: 1.3; }                       /* thinner stroke when drawn large (about 45px beside the 56px rows) */
+.label .ic, .body .ic, .small .ic, .card .info .ic { margin-right: .35em; }
+.btn .ic { margin-right: .5em; }
+/* big rows: the icon stands at cap height to the left of the word and takes the row's grey or lit colour with it */
+.rows p, .faq .qa h3, footer .links a { display: flex; align-items: flex-start; }
+.rows p > .ic, .faq .qa h3 > .ic, footer .links a > .ic { width: .8em; height: .8em; margin: .1em .21em 0 0; }
+.fuel { display: flex; gap: 14px; margin-bottom: 14px; }
+.fuel .ic { width: max(24px, calc(30px * var(--k))); height: max(24px, calc(30px * var(--k))); }
+:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
+
+/* ---------- grain: 400% tile at 5%, stepped by JS only while a film is on screen or the page is scrolling ---------- */
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
+.grain i { position: absolute; left: -150%; top: -150%; width: 400%; height: 400%; background: url("grain.png") repeat; opacity: .05; }
+
+/* ---------- buttons (square, as the reference has no radius anywhere) ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; white-space: nowrap;
+  font-family: var(--text); font-weight: 600; font-size: max(13px, calc(18px * var(--k))); line-height: 1; font-feature-settings: "case", "tnum"; transition: filter .25s ease, background-color .25s ease; }
+.btn.call { background: var(--red); color: #fff; }
+.btn.book { background: var(--fg); color: var(--ink); }
+.btn:hover { filter: brightness(.86); }
+.ctas { display: flex; gap: 8px; }
+
+/* ---------- header: frosted glass, appear y:-48 -> 0 ---------- */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 16px;
+  background: rgba(7,10,16,.42); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid var(--line);
+  font-family: var(--text); font-weight: 600; font-size: var(--small); line-height: 1.2; font-feature-settings: "case", "tnum"; }
+.nav .brand { display: flex; align-items: center; gap: 8px; }
+.nav .brand img { width: 30px; height: 30px; }
+.nav .side { display: flex; align-items: center; gap: 16px; }
+.nav .menu { display: flex; gap: 16px; }
+.nav a { transition: color .25s ease; }
+.nav .menu a:hover { color: var(--mute); }
+.nav .btn { height: 34px; padding: 0 12px; font-size: var(--small); }
+.nav .mbtn { display: none; background: none; border: 0; -webkit-tap-highlight-color: transparent; color: inherit; font: inherit; text-transform: uppercase; cursor: pointer; height: var(--bar); padding: 0 0 0 4px; }
+.appear-nav { animation: navIn 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes navIn { from { opacity: 0; transform: translateY(-48px); } to { opacity: 1; transform: none; } }
+
+/* phone menu: instant scrim, blurred panel fades in .3s, close is instant (as measured on the reference) */
+.scrim { position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.8); display: none; }
+.scrim.open { display: block; }
+.overlay { position: fixed; inset: 0; z-index: 9; background: rgba(7,10,16,.75); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 29px 16px 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+.overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .3s cubic-bezier(.3,.5,.2,1); }
+.overlay a { font-weight: 700; font-size: 72px; line-height: .8; letter-spacing: -.04em; align-self: flex-start; }
+
+/* ---------- hero: film layer at .75 under a top-to-bottom mask, fit-text wordmark rising from a clip ---------- */
+.hero { position: relative; height: 100vh; min-height: 620px; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+.hero-media { position: absolute; inset: 0; will-change: transform; }
+.hero-media .mask { position: absolute; inset: 0; opacity: 1; overflow: hidden; /* reference: .75 / .5 at the middle; lifted a little so the lit windows keep their warmth */
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,.12) 100%);
+          mask: linear-gradient(180deg, #000 0%, #000 60%, rgba(0,0,0,.12) 100%); }
+.film { position: absolute; inset: 0; transform: scale(1.085); will-change: transform; }
+.hero .film { transform-origin: 50% 0; } /* the zoom never eats the sky the words sit on */
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the wide winter frame sits a little high so the van clears the wordmark */
+@media (min-width: 810px) { .hero .film img, .hero .film video { top: -8%; height: 108%; object-position: 62% 50%; } }
+/* the grade: the frame falls off to night on the side the words sit on (no box, no band) */
+.hero-media .grade { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(7,10,16,.66) 0%, rgba(13,22,40,.4) 26%, rgba(20,35,63,0) 50%),
+  linear-gradient(180deg, rgba(7,10,16,.45) 0%, rgba(7,10,16,0) 24%); }
+.hero-text { position: relative; flex: 1 0 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 20px; padding: calc(var(--bar) + 18px) 16px 16px; }
+.hero-copy, .hero-act { width: 100%; max-width: 400px; animation: fadeIn 1s cubic-bezier(.22,1,.36,1) .5s both; }
+.hero-copy .label { white-space: nowrap; }
+.hero-copy .lede { margin-top: 12px; text-align: justify; font-size: calc(24px * var(--k)); line-height: 1.2; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.rating { display: inline-flex; align-items: center; gap: 8px; font-family: var(--text); font-size: var(--small); line-height: 1.2; font-feature-settings: "case", "tnum"; }
+.stars { display: inline-flex; gap: 2px; }
+.stars svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+.hero-act .ctas { margin-top: 12px; }
+.hero-title { position: relative; overflow: hidden; display: flex; }
+.hero-title svg { display: block; width: 100%; height: auto; overflow: visible; animation: titleIn 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes titleIn { from { opacity: 0; transform: translateY(128px); } to { opacity: 1; transform: none; } }
+.hero-title text, .giant text { font-family: var(--display); font-weight: 700; }
+.hero-title text { fill: var(--fg); }
+
+.label { font-weight: 600; font-size: calc(24px * var(--k)); line-height: 1.2; letter-spacing: -.04em; }
+.body { font-weight: 600; font-size: calc(24px * var(--k)); line-height: 1.2; max-width: 400px; }
+.body a, .viewall a { color: var(--mute); transition: color .25s ease; }
+.body a:hover, .viewall a:hover { color: var(--fg); }
+.big { font-weight: 600; font-size: calc(40px * var(--k)); line-height: 1; }
+.small { font-family: var(--text); font-weight: 600; font-size: var(--small); line-height: 1.2; font-feature-settings: "case", "tnum"; }
+
+/* ---------- recent jobs: 2-col grid, hover (desktop) / in-view (phone) dims the scene and shows the real job photo ---------- */
+.work { position: relative; z-index: 1; background: var(--bg); padding: 16px 16px 128px; display: flex; flex-direction: column; gap: 40px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(50px, 1fr)); gap: 8px; align-items: start; }
+.card { position: relative; display: block; overflow: hidden; cursor: none; background: var(--graphite); }
+.card .thumb { width: 100%; height: 100%; transition: filter .4s cubic-bezier(.3,1.25,.5,1); }
+.card .thumb img, .card .inset img { width: 100%; height: 100%; object-fit: cover; }
+.card .inset { position: absolute; left: 50%; top: 50%; width: 60%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .4s ease; overflow: hidden; }
+.card.on .thumb { filter: brightness(.25); }
+.card.on .inset { opacity: 1; }
+/* labels sit on the picture's own falloff to night at its bottom edge, so they read on any frame */
+.card .info { position: absolute; left: 0; bottom: 0; right: 0; padding: 96px 8px 8px; font-size: calc(24px * var(--k)); line-height: 1.2;
+  background: linear-gradient(0deg, rgba(7,10,16,.86) 0%, rgba(7,10,16,.62) 42%, rgba(7,10,16,0) 100%); }
+.card .swap { display: grid; }
+.card .swap span { grid-area: 1 / 1; align-self: start; transition: opacity .4s ease; }
+.card .swap .b, .card.on .swap .a { opacity: 0; }
+.card.on .swap .b { opacity: 1; }
+.r11 { aspect-ratio: 1/1; } .r45 { aspect-ratio: 4/5; } .r169 { aspect-ratio: 16/9; } .r43 { aspect-ratio: 4/3; }
+.cursor { position: fixed; left: 0; top: 0; z-index: 8; pointer-events: none; mix-blend-mode: difference; font-family: var(--text); font-weight: 600;
+  font-size: 18px; line-height: 1.2; color: var(--fg); opacity: 0; transition: opacity .25s ease; white-space: nowrap; }
+.cursor.on { opacity: 1; }
+.viewall p { max-width: 400px; font-size: calc(24px * var(--k)); line-height: 1.2; }
+
+/* ---------- services: sticky preview + scroll-spy list ---------- */
+.services { position: relative; background: var(--bg); padding: 128px 16px; display: flex; flex-direction: column; gap: 40px; }
+.svc-preview { position: sticky; top: calc(var(--bar) + 12px); height: 300px; display: flex; align-items: flex-end; gap: 16px; }
+.frame { position: relative; overflow: hidden; background: var(--graphite); }
+.svc-preview .frame { width: 100%; max-width: 400px; height: 100%; flex: none; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.svc-preview .frame img { opacity: 0; }
+.svc-preview .frame img.on { opacity: 1; }
+.svc-cap { display: grid; width: 232px; font-family: var(--text); font-size: var(--small); line-height: 1.2; }
+.svc-cap p { grid-area: 1 / 1; align-self: end; opacity: 0; }
+.svc-cap p.on { opacity: 1; }
+.svc-cap.m { display: none; }
+.svc-list { position: relative; z-index: 1; margin-left: auto; width: calc(50% + 56.6px * var(--k)); /* names stay on the half line, icons hang left of it */ padding: 16px; mix-blend-mode: difference; display: flex; flex-direction: column; gap: 16px; }
+.svc-list .label { margin-left: calc(56.6px * var(--k)); } /* the label lines up with the words, not the icons */
+.spy { display: flex; flex-direction: column; gap: 4px; }
+.spy > a, .spy > .row { display: block; }
+.spy p, .spy h3, .spy span { color: var(--mute); transition: color .4s cubic-bezier(.3,1.25,.5,1); }
+.spy .on p, .spy .on h3, .spy .on span { color: var(--fg); }
+.rows p { font-weight: 700; font-size: calc(56px * var(--k)); line-height: 1; letter-spacing: -.02em; }
+@media (hover: hover) { .rows > a:hover p { color: var(--fg); } }
+
+/* ---------- how it works: the reference's roll-call rows ---------- */
+.plain { position: relative; background: var(--bg); padding: 128px 16px; }
+.plain .wrap { display: flex; flex-direction: column; gap: 16px; }
+.steps .row { padding-bottom: 20px; }
+.steps .row i { flex: none; width: calc(64px * var(--k)); padding-top: .2em; font-style: normal; font-weight: 600; font-size: calc(24px * var(--k)); line-height: 1.2; letter-spacing: -.04em; color: var(--steel); }
+.steps .row span { display: block; max-width: 400px; margin: 8px 0 0 calc(120.6px * var(--k)); font-family: var(--text); font-size: var(--small); line-height: 1.2; }
+.after { margin-top: 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+
+/* ---------- reviews ---------- */
+.reviews { position: relative; background: var(--bg); padding: 128px 16px; display: flex; flex-direction: column; gap: 40px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 40px; }
+.gtop { align-items: end; }
+.gbar { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.gbar .score { display: flex; align-items: center; flex-wrap: wrap; gap: .3em; font-size: calc(56px * var(--k)); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.gbar .score .g { width: .72em; height: .72em; }
+.gbar .score .stars svg { width: .62em; height: .62em; }
+.gbar .small a { color: var(--mute); transition: color .25s ease; }
+.gbar .small a:hover { color: var(--fg); }
+.mood { aspect-ratio: 16/9; }
+.feat blockquote p { font-size: calc(40px * var(--k)); line-height: 1; color: var(--mute); }
+.feat blockquote b { font-weight: 600; color: var(--fg); }
+.feat figcaption { margin-top: 16px; font-family: var(--text); font-size: var(--small); line-height: 1.2; font-feature-settings: "case", "tnum"; }
+.feed { gap: 28px; }
+.feed .row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.feed .meta { display: flex; flex-direction: column; gap: 4px; font-family: var(--text); font-size: var(--small); line-height: 1.2; font-feature-settings: "case", "tnum"; }
+.feed .row p { font-size: calc(24px * var(--k)); line-height: 1.2; max-width: 640px; }
+
+/* ---------- the family ---------- */
+.family .two { align-items: start; }
+.family .big { max-width: 560px; }
+.family .body { margin-top: 40px; }
+.family .small { margin-top: 16px; color: var(--mute); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duo .card { cursor: auto; }
+.duo .card img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- towns: the roll-call again, with a sticky dusk aerial ---------- */
+.area { position: relative; background: var(--bg); padding: 128px 16px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-items: start; }
+.area-frame { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--bar) + 12px); aspect-ratio: 16/9; }
+.area-list { grid-column: 1; grid-row: 1; position: relative; z-index: 1; mix-blend-mode: difference; display: flex; flex-direction: column; gap: 16px; }
+.area-list .label.sub { margin-top: 24px; }
+.towns .row { display: flex; align-items: center; gap: calc(20px * var(--k)); min-height: calc(56px * var(--k)); }
+/* the lit town gets a steel-blue pin, where the reference shows a client's mark */
+.towns .row > .ic { width: max(20px, calc(34px * var(--k))); height: max(20px, calc(34px * var(--k))); color: var(--steel); opacity: 0; transition: opacity .4s cubic-bezier(.3,1.25,.5,1); }
+.towns .row.on > .ic { opacity: 1; }
+
+/* ---------- sign-off: clip shrinks 2 -> 1 as the section passes mid-screen ---------- */
+.final { position: relative; background: var(--bg); padding: 128px 16px; overflow: hidden; overflow: clip; }
+.final .line { display: flex; align-items: flex-end; justify-content: center; gap: 8px; }
+.final p { font-size: calc(40px * var(--k)); line-height: 1; position: relative; z-index: 1; mix-blend-mode: difference; white-space: pre; }
+.final .l2 { text-align: center; }
+.final .vid { width: 320px; aspect-ratio: 16/9; position: relative; overflow: hidden; transform: scale(2); transform-origin: 50% 50%; will-change: transform; background: var(--graphite); }
+
+/* ---------- questions ---------- */
+.faq .spy { gap: 40px; margin-top: 24px; }
+.faq .qa { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.faq .qa h3 { font-weight: 600; font-size: calc(40px * var(--k)); line-height: 1; max-width: 560px; }
+.faq .qa p { font-size: calc(24px * var(--k)); line-height: 1.2; max-width: 640px; }
+
+/* ---------- footer ---------- */
+footer { position: relative; background: var(--bg); padding: 128px 16px 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 0; overflow: hidden; }
+footer .big { max-width: 480px; }
+footer .links { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; align-items: flex-start; }
+footer .links a { font-family: var(--display); color: var(--mute); font-weight: 700; font-size: calc(56px * var(--k)); line-height: 1; letter-spacing: -.02em; transition: color .25s ease; }
+footer .links a:hover { color: var(--fg); }
+footer .tinfo .l:first-child { color: var(--mute); }
+footer .tinfo .l:first-child a { transition: color .25s ease; }
+footer .tinfo .l:first-child a:hover { color: var(--fg); }
+@media (min-width: 810px) { footer .tinfo { padding-top: 47px; } }
+footer .tinfo { margin-top: 31px; display: flex; flex-direction: column; gap: 32px; }
+footer .tinfo .l, footer .copy { display: flex; flex-direction: column; gap: 4px; }
+footer .copy { align-self: end; }
+#clock { font-family: var(--display); }
+footer .giant { grid-column: 1 / -1; margin-top: 16px; -webkit-mask: linear-gradient(0deg, transparent 0%, #000 100%); mask: linear-gradient(0deg, transparent 0%, #000 100%); }
+footer .giant svg { display: block; width: 100%; height: auto; overflow: visible; }
+footer .giant text { fill: rgba(246,241,232,.05); }
+
+/* ---------- phone ---------- */
+@media (max-width: 809.98px) {
+  .nav .menu { display: none; } .nav .mbtn { display: block; }
+  .nav .side { gap: 12px; }
+  .nav .brand img { width: 26px; height: 26px; }
+  .nav .btn { height: 32px; }
+  .nav .btn .num { display: none; }
+  .hero { height: 100svh; }
+  .hero-media .grade { background:
+    linear-gradient(180deg, rgba(7,10,16,.7) 0%, rgba(13,22,40,.4) 22%, rgba(20,35,63,0) 40%); }
+  .hero-text { justify-content: space-between; padding: calc(var(--bar) + 20px) 16px 14px; }
+  .hero-copy, .hero-act { max-width: none; }
+  .hero-copy .label { white-space: normal; }
+  .hero-copy .lede { margin-top: 16px; }
+  .hero-act .ctas .btn { flex: 1 1 auto; padding: 0 12px; }
+  /* phones: same order and behaviour, tighter frames and section padding so the page is not a tall stack */
+  .grid { grid-template-columns: 1fr; }
+  .grid .r11 { aspect-ratio: 4/3; } .grid .r45 { aspect-ratio: 1/1; }
+  .work { padding-bottom: 96px; }
+  .services, .plain, .reviews, .area, .final { padding-top: 96px; padding-bottom: 96px; }
+  footer { padding-top: 96px; }
+  .card { cursor: auto; }
+  .cursor { display: none; }
+  .svc-preview { height: auto; }
+  .svc-preview .frame { max-width: none; width: 50%; aspect-ratio: 4/3; height: auto; }
+  .svc-preview .svc-cap { display: none; }
+  .ic-lg { --ic-w: 1.6; }                      /* the same icons are about 27px here, so the line stays visible */
+  .svc-list { width: calc(75% + 34px); }
+  footer .links a { font-size: 28px; } /* so Call and its number stay on one line beside the icon */
+  /* the active service's one-liner rides the bottom edge on the same frosted glass as the header */
+  .svc-cap.m { display: grid; position: sticky; bottom: 0; z-index: 2; width: auto; margin: 0 -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: rgba(7,10,16,.5); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    opacity: 0; transition: opacity .3s ease; }
+  .svc-cap.m.show { opacity: 1; }
+  .two { grid-template-columns: 1fr; }
+  .feed .row { grid-template-columns: 1fr; row-gap: 8px; }
+  .feed .meta { flex-direction: row; gap: 12px; }
+  .area { display: flex; flex-direction: column; gap: 40px; }
+  .area-frame { width: 50%; aspect-ratio: 4/3; margin-left: auto; }
+  .faq .qa { grid-template-columns: 1fr; row-gap: 12px; }
+  .final .vid { width: 147px; transform-origin: 100% 50%; } /* grows over the words, never off the screen */
+  footer { grid-template-columns: 1fr; }
+  footer .big { margin-bottom: 32px; }
+  footer .copy { margin-top: 32px; }
+}
+
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"><i id="grain"></i></div>
+
+<header class="nav appear-nav">
+  <a class="brand" href="#top"><img src="../img/crest.png" alt="" width="30" height="30">Giuliani</a>
+  <div class="side">
+    <nav class="menu" aria-label="Sections"><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#jack">Jack</a><a href="#area">Towns</a><a href="#questions">Questions</a></nav>
+    <a class="btn call" href="tel:+12038201776"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg>Call<span class="num">&nbsp;(203) 820-1776</span></a>
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="overlay" id="overlay"><a href="#top">Home</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#jack">Jack</a><a href="#area">Towns</a></div>
+<div class="cursor" id="cursor" aria-hidden="true">See services</div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-media" id="heroMedia"><div class="mask">
+      <!-- FILM SLOT. Today: a still with a slow JS drift (about 30fps, only while this section is on screen).
+           When the film exists, add inside .film:
+             <video autoplay muted loop playsinline poster="../img/cine/hero-wide.jpg">
+               <source media="(max-width: 809.98px)" src="film/hero-tall-low.mp4"><source src="film/hero-wide.mp4"></video>
+           The script sees the <video>, stops the drift and plays/pauses the film with visibility. -->
+      <div class="film" data-film>
+        <picture>
+          <source media="(max-width: 809.98px)" srcset="../img/cine/hero-tall-low.jpg">
+          <img src="../img/cine/hero-wide.jpg" alt="A Giuliani Air Conditioning &amp; Heating van outside a white colonial home" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="grade"></div>
+    </div></div>
+    <div class="hero-text">
+      <div class="hero-copy">
+        <p class="label">[ Heating &amp; air conditioning &middot; Greenwich, CT ]</p>
+        <p class="lede">Family-owned in Greenwich. Call or text day or night and a real person answers.</p>
+      </div>
+      <div class="hero-act">
+        <a class="rating" href="#reviews"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span><span>5.0 on Google &middot; 109 reviews</span></a>
+        <div class="ctas"><a class="btn call" href="tel:+12038201776"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg>Call (203) 820-1776</a><a class="btn book" href="book/"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg>Book online</a></div>
+      </div>
+    </div>
+    <h1 class="hero-title">
+      <!-- fit-text: 180px / -0.06em, viewBox width = set width of the word, scaled to the full row -->
+      <svg viewBox="0 0 684.3 144" role="img" aria-label="Giuliani Air Conditioning &amp; Heating, Greenwich, CT"><text x="342.15" y="137.4" font-size="180" letter-spacing="-10.8" text-anchor="middle">GIULIANI</text></svg>
+    </h1>
+  </section>
+
+  <section class="work" id="work">
+    <div class="grid">
+      <a class="card r11" href="#services" style="order:1"><div class="thumb"><img src="../img/cine/boiler.jpg" alt="A gas boiler with neat copper piping" loading="lazy" decoding="async"></div>
+        <div class="inset r11"><img src="../img/p-install.webp" alt="Twin boilers piped in fresh copper, a Giuliani job" loading="lazy" decoding="async"></div>
+        <div class="info"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#boiler"/></svg>[ Boilers ]</p><p class="swap"><span class="a">Repair and replacement</span><span class="b">Our job: twin boilers piped in fresh copper</span></p></div></a>
+      <a class="card r45" href="#services" style="order:2"><div class="thumb"><img src="../img/cine/minisplit.jpg" alt="A ductless unit on a living-room wall" loading="lazy" decoding="async"></div>
+        <div class="inset r45"><img src="../img/jack-split.webp" alt="Jack Giuliani servicing a wall-mounted ductless unit" loading="lazy" decoding="async"></div>
+        <div class="info"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#minisplit"/></svg>[ Mini-splits ]</p><p class="swap"><span class="a">A unit per room, no ductwork</span><span class="b">Jack servicing a wall-mounted ductless unit</span></p></div></a>
+      <a class="card r169" href="#services" style="order:3"><div class="thumb"><img src="../img/cine/condenser.jpg" alt="An AC condenser beside a white clapboard house" loading="lazy" decoding="async"></div>
+        <div class="inset r169"><img src="../img/condensers.webp" alt="Two Bryant condensers on level pads, a Giuliani job" loading="lazy" decoding="async"></div>
+        <div class="info"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#condenser"/></svg>[ Air conditioning ]</p><p class="swap"><span class="a">Central air and heat pumps</span><span class="b">Our job: two Bryant condensers on level pads</span></p></div></a>
+      <a class="card r43" href="#services" style="order:4"><div class="thumb"><img src="../img/cine/furnace.jpg" alt="A gas furnace in a clean basement" loading="lazy" decoding="async"></div>
+        <div class="inset r43"><img src="../img/furnace-garage.webp" alt="A Bryant air handler tucked into a garage corner, a Giuliani job" loading="lazy" decoding="async"></div>
+        <div class="info"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#furnace"/></svg>[ Furnaces ]</p><p class="swap"><span class="a">Gas and electric</span><span class="b">Our job: a Bryant air handler in a garage corner</span></p></div></a>
+    </div>
+    <div class="viewall"><div class="fuel" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#heating"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#propane"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#electric"/></svg></div><p>Natural gas, propane and electric systems. No oil. Estimates are free&mdash;<a href="#services">see the services</a></p></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="svc-preview">
+      <div class="frame" id="svcFrame"><img class="on" src="../img/cine/radiator.jpg" alt="A cast-iron radiator under a window" loading="lazy" decoding="async"><img src="../img/p-furnace7.webp" alt="A Ruud furnace beside the water heater, a Giuliani job" loading="lazy" decoding="async"><img src="../img/p-furnace4.webp" alt="Custom sheet-metal duct on a new unit, a Giuliani job" loading="lazy" decoding="async"><img src="../img/jack-unit.webp" alt="Jack Giuliani working on a boiler among the zone pipes" loading="lazy" decoding="async"><img src="../img/p-boiler5.webp" alt="A gas boiler with copper sweeping to the wall, a Giuliani job" loading="lazy" decoding="async"><img src="../img/split-house.webp" alt="A ductless outdoor unit beside a white clapboard house, a Giuliani job" loading="lazy" decoding="async"><img src="../img/humidifier.webp" alt="An Aprilaire humidifier on the furnace duct, a Giuliani job" loading="lazy" decoding="async"></div>
+      <div class="svc-cap" id="svcCap"><p class="on">Boilers, furnaces, heat pumps, mini-splits and water heaters, looked after by one family team you can text at any hour.</p><p>Gas or electric furnace acting up? Find out exactly what failed, see the price first, and usually have heat again that day.</p><p>A new gas or electric furnace chosen for your house and your plans, with every detail written down before you commit.</p><p>Banging pipes, cold radiators or a boiler that won't stay lit, traced to the real cause and priced before anything is touched.</p><p>A new gas or electric boiler picked with a specialist's honest advice, written out in full, and usually fitted in a day.</p><p>Central air, ductless and heat pumps fixed or fitted, with straight advice on whether your current unit still has years left.</p><p>Air testing, then the right fix: better filtration, UV light or humidity control for allergies, mold worries or dry air.</p></div>
+    </div>
+    <div class="svc-list">
+      <h2 class="label">[ Services ]</h2>
+      <div class="spy rows" id="svcSpy"><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#heating"/></svg>Heating</p></a><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#furnace"/></svg>Furnace repair</p></a><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#furnace-new"/></svg>Furnace replacement</p></a><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#boiler"/></svg>Boiler repair</p></a><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#boiler-new"/></svg>Boiler replacement</p></a><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#cooling"/></svg>Air conditioning</p></a><a href="#" data-demo><p><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#air"/></svg>Indoor air quality</p></a></div>
+    </div>
+  </section>
+
+  <section class="plain" id="how">
+    <div class="wrap">
+      <h2 class="label">[ How it works ]</h2>
+      <div class="spy rows steps" id="stepSpy"><div class="row"><p><i>01</i><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Call, text or book</p><span>Tell us what's going on. A few quick questions, then a visit at a time that suits you.</span></div><div class="row"><p><i>02</i><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#van"/></svg>A visit, on time</p><span>A repair or tune-up is often finished on the first visit. A new system gets a detailed written quote.</span></div><div class="row"><p><i>03</i><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#check"/></svg>Tested, tidy, old gear gone</p><span>Everything is tested before we leave, the work area is cleaned, and any equipment we replaced goes with us.</span></div></div>
+      <div class="after">
+        <p class="body"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#estimate"/></svg>Estimates are free. Bigger jobs get a written proposal after an inspection.</p>
+        <div class="ctas"><a class="btn call" href="tel:+12038201776"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg>Call (203) 820-1776</a><a class="btn book" href="book/"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg>Book online</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="two gtop">
+      <div class="gbar">
+        <h2 class="label">[ Google reviews ]</h2>
+        <p class="score"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg><span>5.0</span><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></span></p>
+        <p class="big">109 reviews on Google</p>
+        <p class="small">Checked Dec 8, 2026 &middot; <a href="https://g.co/kgs/QT7fgsp" target="_blank" rel="noopener">Read them on Google</a></p>
+      </div>
+      <div class="frame mood"><img src="../img/cine/window.jpg" alt="A frosted window with a warm, lamp-lit room inside" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="two"><figure class="feat"><blockquote><p>&ldquo;My air conditioner stopped running the night before national holiday that was also the hottest day in years (of course)! <b>I texted that night, heard back right away</b> (amazing!) and Jack came first thing in the morning on the holiday(!) and not only fixed the issue so I have working a/c again, but also washed my 2 external units! Truly incredible service - highly recommend!!!&rdquo;</p></blockquote><figcaption>Laura Y. &middot; Jul 3, 2026 &middot; Google review</figcaption></figure><figure class="feat"><blockquote><p>&ldquo;Great experience. Had to replace both furnace and AC units. Sent out a tecnician over very quickly to look at system and provide estimate. <b>Quote was best of 3 that I received.</b> Service was done on the date promised and was done quickly and neatly. Would highly recommend Jack and his team.&rdquo;</p></blockquote><figcaption>Tim W. &middot; Nov 10, 2026 &middot; Google review</figcaption></figure></div>
+    <div class="spy feed" id="feedSpy"><div class="row"><div class="meta"><span>Dec 9, 2025</span><span>Robert N.</span></div><p>&ldquo;Outstanding service. Heat went out early evening. Texted them and received response in 5 minutes! Set up service visit for next a.m. They arrived on time, diagnosed the (somewhat complicated) problem and efficiently solved it. We can unreservedly recommend Giuliani.&rdquo;</p></div><div class="row"><div class="meta"><span>Dec 22, 2025</span><span>Allen H.</span></div><p>&ldquo;Great crew! Within an hour of calling I was back heating again. Very thorough and knowledgeable!&rdquo;</p></div><div class="row"><div class="meta"><span>Jul 4, 2026</span><span>D L.</span></div><p>&ldquo;On the hottest day of the year, my ac malfunctioned. Giuliani was extremely responsive and Vinny had the system running again within a couple of hours. Would highly recommend.&rdquo;</p></div></div>
+    <div class="viewall"><p>Every quote is copied word for word from Google. Names are shortened to a first name and initial.</p></div>
+  </section>
+
+  <section class="plain family" id="jack">
+    <div class="wrap">
+      <h2 class="label"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#home"/></svg>[ The family ]</h2>
+      <div class="two">
+        <div>
+          <p class="big">Heating and cooling, looked after by one Greenwich family.</p>
+          <p class="body">Jack Giuliani is a Greenwich resident and a second-generation contractor. The company is family-owned, and the same number takes calls and texts at any hour.</p>
+          <p class="small"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#licensed"/></svg>CT License WC-36932-H23 &middot; <svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#insured"/></svg>Licensed and insured</p>
+        </div>
+        <div class="duo">
+          <div class="card r45"><img src="../img/jack-tall.webp" alt="Jack Giuliani, seen from behind, washing a rooftop condenser coil by hand" loading="lazy" decoding="async"><div class="info"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#family"/></svg>[ Jack Giuliani ]</p><p>Owner</p></div></div>
+          <div class="card r45"><img src="../img/van-front.webp" alt="The Giuliani van, graphite grey with the red, white and blue crest" loading="lazy" decoding="async"><div class="info"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#van"/></svg>[ The van ]</p><p>Greenwich, CT</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="area" id="area">
+    <div class="frame area-frame"><img src="../img/cine/aerial.jpg" alt="A Greenwich neighbourhood of colonial homes from the air" loading="lazy" decoding="async"></div>
+    <div class="area-list">
+      <h2 class="label"><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg>[ Where we work ]</h2>
+      <p class="body">Fourteen towns either side of the state line. Not on the list? Call or text and ask.</p>
+      <h3 class="label sub">[ Connecticut ]</h3>
+      <div class="spy rows towns"><div class="row"><p>Greenwich</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Old Greenwich</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Cos Cob</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Stamford</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>North Stamford</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Darien</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Norwalk</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div></div>
+      <h3 class="label sub">[ New York ]</h3>
+      <div class="spy rows towns"><div class="row"><p>Rye</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Rye Brook</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Port Chester</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Purchase</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Armonk</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Mamaroneck</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div><div class="row"><p>Scarsdale</p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg></div></div>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <div class="line"><p>A warm house, </p><div class="vid" id="finalVid">
+      <!-- same film slot as the hero: drop a <video> inside .film to replace the still -->
+      <div class="film" data-film><img src="../img/cine/hero-gold.jpg" alt="The Giuliani van outside a white colonial home" loading="lazy" decoding="async"></div>
+    </div></div>
+    <p class="l2">&mdash; all winter</p>
+  </section>
+
+  <section class="plain faq" id="questions">
+    <div class="wrap">
+      <h2 class="label">[ Four quick answers ]</h2>
+      <div class="spy" id="faqSpy"><div class="row qa"><h3><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#pin"/></svg>Which towns do you cover?</h3><p>Seven in Connecticut (Greenwich, Old Greenwich, Cos Cob, Stamford, North Stamford, Darien, Norwalk) and seven in New York (Rye, Rye Brook, Port Chester, Purchase, Armonk, Mamaroneck, Scarsdale). Not on the list? Call or text and ask.</p></div><div class="row qa"><h3><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Can I text instead of calling?</h3><p>Yes. The same number, <span class="nw">(203) 820-1776</span>, takes calls and texts at any hour, and a text with a photo of the unit often helps.</p></div><div class="row qa"><h3><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#estimate"/></svg>Is the estimate free?</h3><p>Yes. Bigger jobs get a written proposal after the system is inspected, so you see the figure before any work starts.</p></div><div class="row qa"><h3><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#heating"/></svg>Do you work on oil heat?</h3><p>No. Our team works on natural gas, propane and electric systems, not oil.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><p class="big">No heat? Text Jack.</p></div>
+  <div class="small"><p><svg class="ic" aria-hidden="true" focusable="false"><use href="../img/icons.svg#clock"/></svg>Reach out, day or night</p><div class="links"><a href="tel:+12038201776"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#phone"/></svg>Call (203) 820-1776</a><a href="sms:+12038201776"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#text"/></svg>Text</a><a href="book/"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#book"/></svg>Book online</a><a href="mailto:office@giulianihvac.com"><svg class="ic ic-lg" aria-hidden="true" focusable="false"><use href="../img/icons.svg#mail"/></svg>Email</a></div></div>
+  <div class="small tinfo">
+    <div class="l"><p>Giuliani Air Conditioning &amp; Heating</p><p>19 Edgewood Dr, Greenwich, CT 06831</p><p><a href="mailto:office@giulianihvac.com">office@giulianihvac.com</a></p></div>
+    <div class="l"><p id="clock">&nbsp;</p><p>Greenwich-CT &middot; Calls and texts, 24/7</p></div>
+  </div>
+  <div class="small copy"><p>&copy; 2026 Giuliani Air Conditioning &amp; Heating, Inc.</p><p>CT License WC-36932-H23 &middot; Licensed and insured</p></div>
+  <div class="giant" aria-hidden="true"><svg viewBox="0 0 1260.9 256"><text x="630.45" y="245" font-size="320" letter-spacing="-12.8" text-anchor="middle">GIULIANI</text></svg></div>
+</footer>
+
+<script src="js/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const vh = () => window.innerHeight;
+  const phone = () => window.innerWidth < 810;
+
+  // Smooth wheel scroll as on the reference (Lenis, lerp .1). Touch scrolling stays native.
+  let lenis = null;
+  try { lenis = new Lenis({ lerp: 0.1, smoothWheel: true }); window.lenis = lenis; } catch (e) {}
+
+  /* ---------- grain: random offset, stepped only from the film tick or a scroll frame ---------- */
+  const grain = $('#grain');
+  let lastJit = 0;
+  const jitter = t => { if (t - lastJit < 80) return; lastJit = t; grain.style.transform = `translate(${((Math.random() - .5) * 20).toFixed(2)}%, ${((Math.random() - .5) * 20).toFixed(2)}%)`; };
+
+  /* ---------- films: a still drifts very slowly (about 30fps, only while on screen); a <video> in the slot replaces the drift ---------- */
+  const films = $$('[data-film]').map((el, i) => ({ el, vis: false, ph: i * 2.1, video: el.querySelector('video') }));
+  const t0 = performance.now();
+  let filmRun = false, lastTick = 0;
+  function filmTick(t) {
+    if (!films.some(f => f.vis) || document.hidden) { filmRun = false; return; }
+    requestAnimationFrame(filmTick);
+    if (t - lastTick < 31) return;
+    lastTick = t;
+    const s = (t - t0) / 1000;
+    for (const f of films) {
+      if (!f.vis || f.video) continue;
+      const z = 1.085 + 0.025 * Math.sin(s * 6.2832 / 46 + f.ph);            // 1.06 .. 1.11
+      const x = Math.sin(s * 6.2832 / 61 + f.ph * 2), y = -0.6 - 0.5 * Math.cos(s * 6.2832 / 53 + f.ph); // % of the frame; y only ever moves up
+      f.el.style.transform = `translate(${x.toFixed(3)}%, ${y.toFixed(3)}%) scale(${z.toFixed(4)})`;
+    }
+    jitter(t);
+  }
+  const filmKick = () => { if (!filmRun && films.some(f => f.vis) && !document.hidden) { filmRun = true; requestAnimationFrame(filmTick); } };
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => {
+      const f = films.find(x => x.el === en.target); f.vis = en.isIntersecting && en.intersectionRatio >= 0.02; // an edge that only touches the screen does not count
+      if (f.video) { f.el.style.transform = 'none'; if (f.vis) f.video.play().catch(() => {}); else f.video.pause(); }
+    });
+    filmKick();
+  }, { threshold: [0, 0.02] });
+  films.forEach(f => io.observe(f.el));
+  document.addEventListener('visibilitychange', filmKick);
+
+  /* ---------- phone menu ---------- */
+  const ov = $('#overlay'), mb = $('#mbtn'), sc = $('#scrim');
+  const setMenu = o => { ov.classList.toggle('open', o); sc.classList.toggle('open', o); mb.textContent = o ? 'Close' : 'Menu'; mb.setAttribute('aria-expanded', o);
+    if (lenis) { o ? lenis.stop() : lenis.start(); } document.body.style.overflow = o ? 'hidden' : ''; };
+  mb.addEventListener('click', () => setMenu(!ov.classList.contains('open')));
+
+  /* ---------- in-page links ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return;
+    const h = a.getAttribute('href');
+    if (a.hasAttribute('data-demo')) { e.preventDefault(); return; } // service pages come with the full site
+    if (!h || h[0] !== '#' || h.length < 2) return;
+    const tgt = document.querySelector(h); if (!tgt) return;
+    e.preventDefault(); setMenu(false);
+    const y = h === '#top' ? 0 : tgt.getBoundingClientRect().top + window.scrollY - (h === '#services' ? 0 : 20);
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    kick();
+  });
+
+  /* ---------- clock: the time in Greenwich, CT ---------- */
+  const ck = $('#clock');
+  const fmt = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/New_York' });
+  const tick = () => { ck.textContent = fmt.format(new Date()).replace(/^24/, '00'); };
+  tick(); setInterval(tick, 30000);
+
+  /* ---------- job cards: hover on desktop, mid-screen on phones ---------- */
+  const cards = $$('.grid .card');
+  const cur = $('#cursor');
+  let curOn = false, mx = 0, my = 0, cx = 0, cy = 0;
+  cards.forEach(c => {
+    c.addEventListener('mouseenter', () => { if (!phone()) { c.classList.add('on'); cur.classList.add('on'); curOn = true; kick(); } });
+    c.addEventListener('mouseleave', () => { if (!phone()) { c.classList.remove('on'); cur.classList.remove('on'); curOn = false; } });
+  });
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (curOn) kick(); }, { passive: true });
+
+  /* ---------- scroll-spy lists: a row lights once its top passes mid-screen; the previous one lets go ---------- */
+  const svcCap = $('#svcCap');
+  const capM = svcCap.cloneNode(true); capM.id = 'svcCapM'; capM.classList.add('m'); $('#services').appendChild(capM);
+  const svcImgs = $$('#svcFrame img'), capsD = $$('p', svcCap), capsM = $$('p', capM);
+  const mkSpy = (items, apply) => ({ items, idx: -2, apply });
+  const lit = items => idx => items.forEach((el, i) => el.classList.toggle('on', i === idx));
+  const svcItems = $$('#svcSpy > a');
+  const spies = [
+    mkSpy(svcItems, idx => {
+      lit(svcItems)(idx);
+      const show = Math.max(idx, 0); // before the first row arrives the first picture shows (instant swap, as measured)
+      [svcImgs, capsD, capsM].forEach(set => set.forEach((el, i) => el.classList.toggle('on', i === show)));
+      capM.classList.toggle('show', idx >= 0);
+    }),
+    ...['#stepSpy > .row', '#feedSpy > .row', '.towns > .row', '#faqSpy > .row'].map(sel => { const it = $$(sel); return mkSpy(it, lit(it)); }),
+  ];
+
+  const heroMedia = $('#heroMedia'), finalSec = $('#final'), fvid = $('#finalVid');
+  let fScale = 2, fTarget = 2;
+
+  function onScroll(y, t) {
+    const H = vh();
+    // hero film parallax: translateY = scrollY * 0.2
+    if (y < H * 1.5) heroMedia.style.transform = `translate(0, ${(y * 0.2).toFixed(1)}px)`;
+    for (const s of spies) {
+      let idx = -1;
+      for (let i = 0; i < s.items.length; i++) if (s.items[i].getBoundingClientRect().top <= H * 0.5) idx = i;
+      if (idx !== s.idx) { s.idx = idx; s.apply(idx); }
+    }
+    // sign-off clip: 2 -> 1 while the section's top travels from mid-screen up by its own height
+    const r = finalSec.getBoundingClientRect();
+    fTarget = 2 - Math.min(1, Math.max(0, (H * 0.5 - r.top) / r.height));
+    if (phone()) cards.forEach(c => { const b = c.getBoundingClientRect(); c.classList.toggle('on', b.top < H * 0.5 && b.bottom > H * 0.5); });
+    jitter(t);
+  }
+
+  /* ---------- one frame loop that only runs while something is changing ---------- */
+  let running = false, idle = 0, lastY = -1, dirty = true;
+  function loop(t) {
+    if (lenis) lenis.raf(t);
+    let busy = false;
+    const y = window.scrollY;
+    if (y !== lastY || dirty) { lastY = y; dirty = false; onScroll(y, t); busy = true; }
+    if (fScale !== fTarget) {
+      fScale += (fTarget - fScale) * 0.18; // stands in for the reference's 0.6s spring
+      if (Math.abs(fTarget - fScale) < 0.001) fScale = fTarget;
+      fvid.style.transform = `scale(${fScale.toFixed(4)})`;
+      busy = true;
+    }
+    if (curOn) {
+      const dx = mx - cx, dy = my - cy;
+      if (Math.abs(dx) + Math.abs(dy) > 0.2) { cx += dx * 0.25; cy += dy * 0.25; cur.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) translate(-50%, -50%)`; busy = true; }
+    }
+    if (lenis && lenis.isScrolling) busy = true;
+    idle = busy ? 0 : idle + 1;
+    if (idle < 20) requestAnimationFrame(loop); else running = false;
+  }
+  function kick() {
+    idle = 0;
+    if (running) return;
+    running = true;
+    if (lenis) lenis.time = performance.now(); // so the first step after a rest is one frame long, not the whole rest
+    requestAnimationFrame(loop);
+  }
+  ['scroll', 'wheel', 'touchstart', 'touchmove', 'keydown'].forEach(ev => window.addEventListener(ev, kick, { passive: true, capture: true }));
+  window.addEventListener('resize', () => { dirty = true; kick(); });
+  window.addEventListener('load', () => { dirty = true; kick(); });
+  kick();
+})();
+
+</script>
+<script defer src="../img/icons-motion.js"></script>
+</body>
+</html>
